@@ -1,0 +1,64 @@
+{
+  "site": {
+    "heroTitle": "Driven by sport. United by women.",
+    "heroText": "Hyderabad's women's sports club. Try a new sport every month with coaches, kit and a team that turns up for you.",
+    "intro": "FemRise is a women-only sports community in Hyderabad. We organise beginner-friendly sessions, meetups and events across sports, so stepping out, staying active and making friends is easy, social and fun.",
+    "mission": "Make sport accessible, enjoyable and social for every woman in Hyderabad, whatever her age, fitness or experience.",
+    "vision": "A city where every woman has a sport she loves and a team she belongs to.",
+    "story": "FemRise started with a simple frustration: wanting to try a sport, and having no one to go with, no idea where to start, and no space that felt made for us. So we built one. Every FemRise session is designed for women who are new, curious or returning, with qualified coaches, proper venues and a community that shows up.",
+    "founders": [
+      { "name": "Founder name", "role": "Co-founder", "bio": "Short bio to be supplied by FemRise." },
+      { "name": "Founder name", "role": "Co-founder", "bio": "Short bio to be supplied by FemRise." }
+    ],
+    "email": "hello@femrise.club",
+    "phone": "+91 90000 00000",
+    "whatsapp": "919000000000",
+    "instagram": "femrise.club",
+    "city": "Hyderabad, Telangana, India"
+  },
+  "sports": [
+    { "slug": "swimming", "name": "Swimming", "pose": "swim", "active": true, "blurb": "From first float to confident laps, in women-only pools with certified coaches." },
+    { "slug": "horse-riding", "name": "Horse riding", "pose": "ride", "active": true, "blurb": "Meet the horses, learn to mount, walk and trot with experienced instructors." },
+    { "slug": "badminton", "name": "Badminton", "pose": "racket", "active": true, "blurb": "Fast, social and easy to start. Rackets and shuttles provided." },
+    { "slug": "shooting", "name": "Shooting", "pose": "aim", "active": true, "blurb": "Focus, breath and precision at certified ranges with safety-first coaching." },
+    { "slug": "pickleball", "name": "Pickleball", "pose": "racket", "active": true, "blurb": "The friendliest sport around. Learn in ten minutes, play for hours." },
+    { "slug": "cricket", "name": "Cricket", "pose": "bat", "active": true, "blurb": "Nets, drills and friendly matches. Bat, bowl and field with your new team." },
+    { "slug": "martial-arts", "name": "Martial arts", "pose": "kick", "active": true, "blurb": "Strength, self-defence and confidence through taekwondo and kickboxing basics." }
+  ],
+  "events": [
+    {
+      "id": "ev1", "slug": "pickleball-for-beginners", "title": "Pickleball for Beginners", "sport": "pickleball",
+      "date": "2026-12-14", "start": "07:00", "end": "09:00", "venue": "Courts, Gachibowli", "price": 799, "capacity": 24,
+      "inclusions": ["Paddle and balls", "Certified coach", "Refreshments"],
+      "description": "Never held a paddle? Perfect. A relaxed two-hour session covering the rules, the serve and the dink, finishing with friendly doubles games.",
+      "published": true, "registrationLink": "", "recap": "", "gallery": []
+    },
+    {
+      "id": "ev2", "slug": "first-ride", "title": "First Ride", "sport": "horse-riding",
+      "date": "2026-12-21", "start": "16:00", "end": "18:00", "venue": "Riding academy, Moinabad", "price": 1499, "capacity": 16,
+      "inclusions": ["Instructor", "Helmet and safety gear", "Photos"],
+      "description": "Groom, mount and ride with patient instructors. No experience needed.",
+      "published": true, "registrationLink": "", "recap": "", "gallery": []
+    },
+    {
+      "id": "ev3", "slug": "learn-to-swim", "title": "Learn to Swim · 4 weeks", "sport": "swimming",
+      "date": "2027-01-04", "start": "06:30", "end": "07:30", "venue": "Women-only pool, Jubilee Hills", "price": 3999, "capacity": 12,
+      "inclusions": ["8 coached sessions", "Women-only pool", "Progress check"],
+      "description": "A four-week weekend programme for adults who never learned or want their confidence back.",
+      "published": true, "registrationLink": "", "recap": "", "gallery": []
+    },
+    {
+      "id": "ev0", "slug": "swim-programme-autumn", "title": "Autumn Swim Programme", "sport": "swimming",
+      "date": "2026-10-12", "start": "06:30", "end": "07:30", "venue": "Women-only pool, Jubilee Hills", "price": 3499, "capacity": 12,
+      "inclusions": ["8 coached sessions"],
+      "description": "Our first swimming programme.",
+      "published": true, "registrationLink": "", "recap": "Twelve women, eight mornings, and every one of them swam a full length by the end.", "gallery": []
+    }
+  ],
+  "programs": [
+    { "title": "Swimming Programme", "status": "Past", "text": "A multi-week coached programme taking adult beginners from first float to full lengths." },
+    { "title": "Taekwondo for Schools", "status": "Coming soon", "text": "Self-defence, discipline and confidence for school girls, delivered with partner academies." }
+  ],
+  "registrations": [],
+  "enquiries": []
+}
