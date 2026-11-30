@@ -8,11 +8,31 @@ Captured: 30 Nov 2026 · Sources: https://girlhood-blue.vercel.app/ , https://ww
 ## 0. Brief summary (from client PDF)
 
 - **Tagline:** "Driven by Sport. United by Women." · Sub-label: "A WOMEN'S SPORTS CLUB"
-- **Colours:** dark red `#7d111` (**invalid hex, only 5 digits; confirm with the client**, likely `#7D1111` or `#7D0111`), black `#000000`, light yellow `#FFFDF4`
+- **Colours:** dark red **`#7D1111`** (✅ confirmed by sampling the logo; the brief's `#7d111` was a typo), black `#000000`, light yellow/cream `#FFFDF4`
 - **Pages:** Home, About, Sports & Activities (Swimming, Horse riding, Badminton, Shooting, Pickleball, Cricket, Martial arts, + future), Events (upcoming, details, date/venue/time, pricing & inclusions, register, past + gallery), Community/Join Us, Programs (Past: Swimming; Future: Taekwondo for schools)
 - **Homepage:** premium hero, intro, Explore Sports, Upcoming Events, What Makes Us Different, community photos, Join CTA, **influencer collaboration section**, footer with socials/contact
 - **Functionality:** event CRUD, online registration + form, payment gateway, auto-email, gallery, contact/enquiry, WhatsApp, Instagram, admin dashboard, responsive, SEO, GA
 - **Tone:** premium sports/lifestyle brand. **Not** pink, childish or overly feminine. Editorial, Pinterest-style photography.
+
+---
+
+## 0b. Logo & brand assets (received 30 Nov)
+
+Files: `research/brand/logo-full-on-white.jpg`, `research/brand/logo-mark-on-cream.jpg` (phone screenshots from Canva; **we need SVG/PNG exports**)
+
+- **Name in logo:** "FEMRISE **Club**". The brand reads as *FemRise Club*.
+- **Wordmark:** "FEMRISE" in a tall, condensed, high-contrast **Didone serif** (thin hairlines, heavy stems), all caps.
+- **Script overlay:** "Club" in a flowing calligraphic script with a long swash loop wrapping around the wordmark.
+- **Icon:** a silhouette of a running woman with flowing hair, sitting inside the "C" of Club.
+- **Lockup line:** "DRIVEN BY SPORT. UNITED BY WOMEN. / A WOMEN'S SPORTS CLUB" in a condensed serif, all caps.
+- **Single colour:** `#7D1111` on white or on cream `#FFFDF4`.
+- **Instagram:** [@femrise.club](https://www.instagram.com/femrise.club)
+
+**This changes the typography direction.** The logo is *elegant editorial serif*, not athletic grotesk. Headings should echo it:
+- Display: a condensed Didone. Free options are **Instrument Serif** (closest free match for the condensed caps), **Bodoni Moda** or **Playfair Display**; paid options are Saol Display / Editorial New.
+- Script accents: use the logo's "Club" artwork itself, or sparingly *Pinyon Script*. Never use script for body text.
+- Body/UI: a neutral clean sans (**Inter** / **Manrope**) at wide tracking for small caps labels.
+- Net feel: a **"Vogue × sports club"** heritage look. Tracksmith's restraint and layout, but with fashion-editorial serif type in brand red.
 
 ---
 
@@ -97,8 +117,8 @@ Headlines are short manifesto lines: "Champion for the Running Class", "It's All
 **"Tracksmith's look, Girlhood's functionality."** That means a premium, editorial sports-club aesthetic on top of a proven local event-community flow.
 
 ### Visual system (proposal)
-- Colours: cream `#FFFDF4` base · black `#000000` type · **deep red** (confirm the hex) as the single accent for CTAs, date badges and highlights. No pinks, no gradients.
-- Type: a wide or condensed athletic grotesk for headings (e.g. *Archivo Expanded*, *Monument Extended*, *Druk*; match to the logo) + a clean sans body (*Inter* / *DM Sans*). Optionally an editorial serif italic for single accent words.
+- Colours: cream `#FFFDF4` base · black `#000000` type · **`#7D1111`** as the single accent for CTAs, date badges and highlights. No pinks, no gradients.
+- Type: condensed Didone serif headings matching the logo (see §0b) + clean sans body (Inter/Manrope) + small spaced-caps labels.
 - Imagery: full-bleed, high-contrast, editorial photos of women mid-action; a consistent warm grade; duotone red/black for section breaks.
 - Motion: a subtle marquee strip of sports names ("SWIMMING • HORSE RIDING • BADMINTON • SHOOTING • PICKLEBALL • CRICKET • MARTIAL ARTS"), image reveal on scroll, smooth scroll. Nothing bouncy.
 
@@ -127,8 +147,8 @@ Home · About · Sports · Events (Upcoming / Past + Gallery) · Programs · Joi
 - WhatsApp click-to-chat; Instagram feed embed; GA4; schema.org `Event` markup for SEO
 
 ### Open questions for the client
-1. Exact dark-red hex (`#7d111` is invalid)
-2. Logo files (SVG) and the font used in the logo
+1. ~~Exact hex~~ ✅ `#7D1111` · ~~Instagram~~ ✅ @femrise.club
+2. Logo as **SVG + transparent PNG** (current files are phone screenshots), plus the font names used in Canva
 3. Photography: does the client have its own shoot, or should we use stock for launch?
 4. Membership model: free community or paid tiers?
 5. Refund/cancellation policy
