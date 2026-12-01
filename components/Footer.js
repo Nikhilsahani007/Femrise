@@ -3,6 +3,7 @@ export default function Footer({ site }) {
   return (
     <footer className="site-foot band tight">
       <div className="wrap">
+        <p className="big">Your team is <em>waiting.</em></p>
         <div className="grid">
           <div>
             <img className="logo" src="/logo-mark.png" alt="FemRise Club" />
