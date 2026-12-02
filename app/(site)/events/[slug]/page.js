@@ -21,15 +21,15 @@ export default async function EventPage({ params }) {
   const ld = { "@context": "https://schema.org", "@type": "SportsEvent", name: e.title, startDate: `${e.date}T${e.start}:00+05:30`, endDate: `${e.date}T${e.end}:00+05:30`, location: { "@type": "Place", name: e.venue, address: "Hyderabad, India" }, organizer: { "@type": "Organization", name: "FemRise Club" }, offers: { "@type": "Offer", price: e.price, priceCurrency: "INR", availability: left ? "https://schema.org/InStock" : "https://schema.org/SoldOut" } };
   return (
     <>
-      <section className="hero"><div className="wrap">
+      <section className="hero" style={{ minHeight: "min(72vh,680px)" }}>
         <div className="copy">
           <Link href="/events" className="label" style={{ textDecoration: "none" }}>← All events · {sport?.name}</Link>
           <h1 style={{ fontSize: "clamp(40px,5.4vw,76px)" }}>{e.title}</h1>
           <p className="lede">{e.description}</p>
           {upcoming && <div className="row"><a className="btn" href="#register">{left ? `Save your spot · ${inr(e.price)}` : "Join the waitlist"}</a></div>}
         </div>
-        <Photo src={e.image || e.gallery?.[0]} pose={sport?.pose} alt={e.title} dark={!upcoming} priority className="arch frame" style={{ aspectRatio: "4/5", maxWidth: 440, width: "100%", marginInline: "auto" }} />
-      </div></section>
+        <Photo src={e.image || e.gallery?.[0]} pose={sport?.pose} alt={e.title} dark={!upcoming} priority />
+      </section>
       <section className="band"><div className="wrap grid2">
         <div>
           <h2>Event details</h2>

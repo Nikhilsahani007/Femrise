@@ -3,7 +3,7 @@ import EnquiryForm from "@/components/EnquiryForm";
 export const metadata = { title: "Join FemRise", description: "Why join FemRise, how membership works, community guidelines and FAQ." };
 const benefits = [["First access", "Members hear about events before they go public and get priority seats."], ["Member pricing", "Discounts on sessions and programmes once membership launches."], ["Your WhatsApp crew", "Event groups plus a members' channel for meetups, carpools and match-ups."], ["Try everything", "A different sport every month, so you can find the one you love."]];
 const guidelines = ["Women only, always. FemRise is a safe space for women.", "Kindness first. No judgement, body-shaming or disrespect.", "Everyone was a beginner. Encourage, don't critique.", "Ask before you post. Get consent before sharing photos or videos of others.", "Respect coaches, venues and staff, and follow safety instructions.", "Be on time. Sessions start with warm-up for a reason.", "Registrations are confirmed once paid. See our event policy for cancellations."];
-import { faqs } from "@/lib/faqs";
+const faqs = [["Do I need any experience?", "No. Every session is designed for beginners, with coaches teaching the basics first."], ["Can I come alone?", "Yes, most members do. Small groups and warm-ups make it easy to meet people."], ["What do I need to bring?", "Comfortable sportswear and water. Equipment is included unless the event says otherwise."], ["How do I pay?", "Online when you register, by UPI, card or net banking."], ["What if I can't make it?", "Tell us at least 48 hours before and we'll try to move you to another session. See the event policy."], ["Is there an age limit?", "Most sessions are for women 16 and over. Some programmes have their own age range."]];
 export default function Community() {
   return (
     <>
@@ -27,7 +27,7 @@ export default function Community() {
       </div></section>
       <section className="band paper" id="faq"><div className="wrap grid2">
         <h2>Questions</h2>
-        <div className="faq">{faqs.map(([q, a]) => <details key={q}><summary>{q}</summary><p>{a}</p></details>)}</div>
+        <div>{faqs.map(([q, a]) => <details key={q} style={{ borderBottom: "1px solid var(--rule)", padding: "16px 0" }}><summary style={{ cursor: "pointer", fontFamily: "var(--serif)", fontSize: 22 }}>{q}</summary><p style={{ marginTop: 10 }}>{a}</p></details>)}</div>
       </div></section>
       <section className="band" id="join"><div className="wrap grid2">
         <div><h2>Join FemRise</h2><p className="lede">Tell us a little about you and which sports you'd like to try. We'll add you to the community.</p><p>Prefer to see an event first? <Link href="/events">Browse upcoming events</Link>.</p></div>
