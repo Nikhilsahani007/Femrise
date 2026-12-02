@@ -27,32 +27,61 @@
   ],
   "events": [
     {
-      "id": "ev1", "slug": "pickleball-for-beginners", "title": "Pickleball for Beginners", "sport": "pickleball",
-      "date": "2026-12-14", "start": "07:00", "end": "09:00", "venue": "Courts, Gachibowli", "price": 799, "capacity": 24,
-      "inclusions": ["Paddle and balls", "Certified coach", "Refreshments"],
-      "description": "Never held a paddle? Perfect. A relaxed two-hour session covering the rules, the serve and the dink, finishing with friendly doubles games.",
+      "id": "ride-rise", "slug": "ride-and-rise", "title": "Ride & Rise", "sport": "horse-riding",
+      "date": "2026-12-13", "start": "13:00", "end": "17:00", "venue": "Stallion Horse Riding Academy", "venueLink": "https://share.google/1Szp4NHoNmRU3rGxi",
+      "price": 1499, "capacity": 20,
+      "inclusions": [
+        "Introduction to horsemanship – Get introduced to the world of horses, understand their behaviour and learn the basics of interacting with them.",
+        "Guided carrot feeding – Get up close with the horses and enjoy a guided feeding experience. Carrots are included!",
+        "Female trainer – Learn and explore under the guidance of a female trainer.",
+        "Lunch included – Enjoy a delicious, healthy lunch as part of your day.",
+        "Games & activities – A little fun, laughter and interactive games to make the experience even more memorable.",
+        "Networking & community – Meet new people, make genuine connections and enjoy the day together."
+      ],
+      "description": "More than just horse riding: an experience of connecting with horses, discovering something new and making wonderful connections along the way.\n\nWhether you've never been around horses or are simply looking to try something different, this experience is designed for beginners. Come spend a day learning about these beautiful animals, getting comfortable around them, enjoying fun activities and connecting with like-minded people.\n\nEarly bird offer: an exclusive 10% off if you're among the first 5 members to register solo.\n\nGroup discounts\n3 people: ₹4,272 (5% off, you save ₹224)\n5 people: ₹6,745 (10% off, you save ₹749)\n7 people: ₹8,919 (15% off, you save ₹1,573)\nTo book as a group or claim the early bird offer, DM us on Instagram @femrise.club before registering.\n\nTransportation\nWant to travel with the FemRise group? Join us from our common meeting point at Mehdipatnam. Estimated contribution: ₹100–₹200 per person, depending on cab pricing. Transportation is optional; you can also come separately.\n\nA little note\nNo prior horse-riding experience is required. Come with zero experience and simply enjoy learning something new. Come for the horses, stay for the experience and leave with new connections.",
       "published": true, "registrationLink": "", "recap": "", "gallery": []
     },
     {
-      "id": "ev2", "slug": "first-ride", "title": "First Ride", "sport": "horse-riding",
-      "date": "2026-12-21", "start": "16:00", "end": "18:00", "venue": "Riding academy, Moinabad", "price": 1499, "capacity": 16,
-      "inclusions": ["Instructor", "Helmet and safety gear", "Photos"],
-      "description": "Groom, mount and ride with patient instructors. No experience needed.",
+      "id": "swim-dine", "slug": "swim-dine-connect", "title": "Swim. Dine. Connect.", "sport": "swimming",
+      "date": "2026-10-04", "start": "10:00", "end": "", "venue": "SYR Swimming Pool & D Cafe", "venueLink": "https://share.google/ry2FTMunvQ5w2zHyD",
+      "price": 1399, "capacity": 20,
+      "inclusions": [
+        "Private girls-only pool – A fully private, comfortable swimming pool and reserved private indoor café seating.",
+        "Introductory swimming – Never learned? No worries! Beginners and regular swimmers are both welcome.",
+        "Pool-to-café travel – Travel together from the pool to our indoor café.",
+        "Italian lunch & networking – Pizzas, burgers, pasta, salads, fries, drinks and dessert, with good conversations and meaningful connections.",
+        "100% safe & private – Strictly girls-only spaces for complete comfort.",
+        "Sisterhood & community – Meet like-minded girls and enjoy the experience together."
+      ],
+      "description": "A fun girls-only morning of swimming, lunch, networking and new connections.\n\nWhether you're a beginner, already know how to swim, or simply want to try something new, this one was for you.\n\nGroup discounts\n3 people: ₹3,987 (5% off, you save ₹209)\n5 people: ₹6,295 (10% off, you save ₹699)\n7 people: ₹8,324 (15% off, you save ₹1,468)\n\nVenues\nPool: SYR Swimming Pool (https://share.google/ry2FTMunvQ5w2zHyD)\nLunch: D Cafe (https://share.google/qQR359RO90vG6z1HN)",
       "published": true, "registrationLink": "", "recap": "", "gallery": []
     },
     {
-      "id": "ev3", "slug": "learn-to-swim", "title": "Learn to Swim · 4 weeks", "sport": "swimming",
-      "date": "2027-01-04", "start": "06:30", "end": "07:30", "venue": "Women-only pool, Jubilee Hills", "price": 3999, "capacity": 12,
-      "inclusions": ["8 coached sessions", "Women-only pool", "Progress check"],
-      "description": "A four-week weekend programme for adults who never learned or want their confidence back.",
+      "id": "smash-slay", "slug": "smash-and-slay", "title": "The Smash & Slay", "sport": "badminton",
+      "date": "2026-08-15", "start": "", "end": "", "venue": "Power Flick Badminton Academy", "venueLink": "https://share.google/YWCEcVyiKlbH0hQv6",
+      "price": 350, "priceNote": "entry pass", "capacity": 20,
+      "inclusions": [
+        "Pro court booking – Fully reserved, no interruptions!",
+        "Rackets provided – Don't have one? We've got you covered!",
+        "Unlimited shuttles – Smash as many as you can, we won't count!",
+        "Sisterhood & community – Connect with like-minded girls!",
+        "100% safe & private – Strictly girls-only space for complete comfort."
+      ],
+      "description": "Looking for a safe space to smash some shuttles, sweat it out and make new friends? Whether you're a complete rookie or a court conqueror, come play, connect and vibe with an amazing squad of girls.\n\nOur very first FemRise event. We capped entries to keep the vibes cozy, the courts uncrowded and the experience exclusive.",
       "published": true, "registrationLink": "", "recap": "", "gallery": []
     },
     {
-      "id": "ev0", "slug": "swim-programme-autumn", "title": "Autumn Swim Programme", "sport": "swimming",
-      "date": "2026-10-12", "start": "06:30", "end": "07:30", "venue": "Women-only pool, Jubilee Hills", "price": 3499, "capacity": 12,
-      "inclusions": ["8 coached sessions"],
-      "description": "Our first swimming programme.",
-      "published": true, "registrationLink": "", "recap": "Twelve women, eight mornings, and every one of them swam a full length by the end.", "gallery": []
+      "id": "swim-program", "slug": "beginner-swim-program", "title": "Your Pool Era Starts Here: Beginner Swim Program", "sport": "swimming",
+      "date": "", "start": "06:00", "end": "07:00", "venue": "Squads Swimming Pool, New Malakpet", "venueLink": "https://share.google/HyrEDIibUMJiIYsyK",
+      "price": 6500, "priceNote": "for the complete 1-month program", "capacity": 12,
+      "inclusions": [
+        "Female swimming coach – Professional guidance and structured training.",
+        "Private, temperature-controlled indoor pool – A safe, comfortable, women-only environment.",
+        "Five styles – Learn floating, backstroke, breaststroke, freestyle and frog style.",
+        "No experience needed – No prior swimming experience required."
+      ],
+      "description": "FemRise's one-month beginner swimming program: learn to swim with confidence in a safe, comfortable, women-only environment, designed specifically for beginners.\n\nTo respect our members' privacy, we're sharing only a few photos from this program.",
+      "published": false, "registrationLink": "", "recap": "", "gallery": []
     }
   ],
   "programs": [

@@ -18,10 +18,11 @@ export default async function EditEvent({ params }) {
           <label>Date *<input type="date" name="date" defaultValue={e.date} required /></label>
         </div>
         <div className="two"><label>Start time<input type="time" name="start" defaultValue={e.start} /></label><label>End time<input type="time" name="end" defaultValue={e.end} /></label></div>
-        <label>Venue<input name="venue" defaultValue={e.venue} /></label>
+        <div className="two"><label>Venue<input name="venue" defaultValue={e.venue} /></label><label>Venue map link (optional)<input name="venueLink" type="url" defaultValue={e.venueLink} placeholder="https://" /></label></div>
         <div className="two"><label>Price (₹, 0 = free)<input type="number" min="0" name="price" defaultValue={e.price} /></label><label>Capacity<input type="number" min="1" name="capacity" defaultValue={e.capacity} /></label></div>
-        <label>Inclusions (one per line)<textarea name="inclusions" rows={3} defaultValue={e.inclusions?.join("\n")} /></label>
-        <label>Description<textarea name="description" rows={5} defaultValue={e.description} /></label>
+        <label>Price note (optional, default "per person")<input name="priceNote" defaultValue={e.priceNote} placeholder="for the complete 1-month programme" /></label>
+        <label>Inclusions (one per line, optionally "Title – explanation")<textarea name="inclusions" rows={5} defaultValue={e.inclusions?.join("\n")} /></label>
+        <label>Description (first paragraph is the intro; leave a blank line between paragraphs)<textarea name="description" rows={10} defaultValue={e.description} /></label>
         <label>External registration link (optional, replaces the built-in form)<input name="registrationLink" type="url" defaultValue={e.registrationLink} placeholder="https://" /></label>
         <label>Recap (shown after the event)<textarea name="recap" rows={3} defaultValue={e.recap} /></label>
         <div className="two">

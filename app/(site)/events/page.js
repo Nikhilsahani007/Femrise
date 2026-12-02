@@ -1,25 +1,28 @@
 import Link from "next/link";
 import EventCard from "@/components/EventCard";
 import { readDb, isUpcoming } from "@/lib/db";
-export const metadata = { title: "Events", description: "Upcoming women's sports events and sessions in Hyderabad. Dates, venues, prices and registration." };
+export const metadata = { title: "Events", description: "Upcoming and past women's sports events in Hyderabad. Dates, venues, prices, recaps and photos." };
 export const dynamic = "force-dynamic";
 export default async function Events({ searchParams }) {
   const { show = "upcoming", sport = "" } = await searchParams;
+  const past = show === "past";
   const db = await readDb();
   const sp = (s) => db.sports.find((x) => x.slug === s);
-  let list = db.events.filter((e) => e.published && (show === "past" ? !isUpcoming(e) : isUpcoming(e)));
-  if (sport) list = list.filter((e) => e.sport === sport);
-  list.sort((a, b) => (show === "past" ? b.date.localeCompare(a.date) : a.date.localeCompare(b.date)));
+  const inTab = db.events.filter((e) => e.published && (past ? !isUpcoming(e) : isUpcoming(e)));
+  const list = inTab.filter((e) => !sport || e.sport === sport).sort((a, b) => (past ? b.date.localeCompare(a.date) : a.date.localeCompare(b.date)));
+  const tabSports = [...new Set(inTab.map((e) => e.sport))].map(sp).filter(Boolean);
   const q = (o) => "?" + new URLSearchParams({ show, sport, ...o }).toString();
   return (
     <section className="band"><div className="wrap">
       <span className="label">Hyderabad · Women only</span>
-      <div className="head"><h1 style={{ marginTop: 14 }}>What's on.</h1><p className="lede" style={{ maxWidth: 520 }}>Coach-led sessions, meetups and programmes. Seats are limited to keep groups small, so book early.</p></div>
-      <div className="row" style={{ marginBottom: 28, justifyContent: "space-between" }}>
-        <div className="row"><Link className={`btn ${show === "upcoming" ? "" : "ghost"}`} href={q({ show: "upcoming" })}>Upcoming</Link><Link className={`btn ${show === "past" ? "" : "ghost"}`} href={q({ show: "past" })}>Past events</Link></div>
-        <div className="row" style={{ fontSize: 14 }}><Link href={q({ sport: "" })} style={{ fontWeight: sport ? 400 : 700 }}>All sports</Link>{db.sports.map((s) => <Link key={s.slug} href={q({ sport: s.slug })} style={{ fontWeight: sport === s.slug ? 700 : 400 }}>{s.name}</Link>)}</div>
+      <h1 style={{ margin: "14px 0 10px" }}>{past ? <>Every session, <em className="accent">remembered.</em></> : <>What's <em className="accent">on.</em></>}</h1>
+      <p className="lede">{past ? "A look back at the sessions, swims and smashes that built the club." : "Coach-led sessions, meetups and programmes. Seats are limited to keep groups small, so book early."}</p>
+      <div className="filters">
+        <nav className="seg" aria-label="Upcoming or past"><Link className={past ? "" : "on"} href="?show=upcoming">Upcoming</Link><Link className={past ? "on" : ""} href="?show=past">Past events</Link></nav>
+        {tabSports.length > 1 && <nav className="chips" aria-label="Filter by sport"><Link className={sport ? "" : "on"} href={q({ sport: "" })}>All</Link>{tabSports.map((s) => <Link key={s.slug} className={sport === s.slug ? "on" : ""} href={q({ sport: s.slug })}>{s.name}</Link>)}</nav>}
       </div>
-      {list.length ? <div className="grid3">{list.map((e) => <EventCard key={e.id} e={e} sport={sp(e.sport)} past={show === "past"} />)}</div> : <div className="panel"><h3>Nothing here yet.</h3><p style={{ marginTop: 10 }}>New events are announced on Instagram and WhatsApp first.</p></div>}
+      {list.length ? <div className="grid3">{list.map((e) => <EventCard key={e.id} e={e} sport={sp(e.sport)} past={past} />)}</div>
+        : <div className="panel"><h3>{past ? "No past events yet." : "Nothing announced yet."}</h3><p style={{ marginTop: 10 }}>New events are announced on Instagram <a href={`https://www.instagram.com/${db.site.instagram}`}>@{db.site.instagram}</a> and WhatsApp first.</p></div>}
     </div></section>
   );
 }

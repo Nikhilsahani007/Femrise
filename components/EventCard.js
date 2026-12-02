@@ -1,6 +1,9 @@
 import Link from "next/link";
 import Photo from "./Photo";
 import { inr, fmtDate, fmtTime, day, mon } from "@/lib/format";
+const Cal = () => <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" /><path d="M3 10h18M8 3v4M16 3v4" /></svg>;
+const Pin = () => <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s7-7.2 7-12a7 7 0 1 0-14 0c0 4.8 7 12 7 12z" /><circle cx="12" cy="10" r="2.5" /></svg>;
+export const when = (e) => fmtDate(e.date) + (e.start ? ` · ${fmtTime(e.start)}${e.end ? ` – ${fmtTime(e.end)}` : " onwards"}` : "");
 export default function EventCard({ e, sport, past }) {
   return (
     <article className="ev reveal">
@@ -12,11 +15,10 @@ export default function EventCard({ e, sport, past }) {
       <div className="b">
         <span className="label">{sport?.name || "Event"}{past ? " · Past" : ""}</span>
         <h3><Link href={`/events/${e.slug}`}>{e.title}</Link></h3>
-        {past ? <p style={{ fontSize: 15, color: "var(--mute)" }}>{e.recap || `${fmtDate(e.date)} · ${e.venue}`}</p> : (
-          <dl><dt>When</dt><dd>{fmtDate(e.date)} · {fmtTime(e.start)}–{fmtTime(e.end)}</dd><dt>Where</dt><dd>{e.venue}</dd>{e.inclusions?.length ? <><dt>Includes</dt><dd>{e.inclusions.join(", ")}</dd></> : null}</dl>
-        )}
+        <ul className="meta"><li><Cal />{when(e)}</li><li><Pin />{e.venue}</li></ul>
         <div className="foot">
-          {past ? <Link className="btn ghost" href={`/events/${e.slug}#photos`}>Recap & photos</Link> : <><span className="price">{inr(e.price)}</span><Link className="btn" href={`/events/${e.slug}#register`}>Save your spot</Link></>}
+          {past ? <><Link href={`/events/${e.slug}`} className="recap">Recap</Link><Link href={`/events/${e.slug}#photos`} className="more">See photos →</Link></>
+            : <><span className="price">{inr(e.price)}</span><Link className="btn" href={`/events/${e.slug}#register`}>Register</Link></>}
         </div>
       </div>
     </article>
