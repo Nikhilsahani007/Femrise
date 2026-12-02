@@ -3,26 +3,26 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState, useEffect } from "react";
 
-const links = [["/sports", "Sports"], ["/events", "Events"], ["/programs", "Programs"], ["/gallery", "Gallery"], ["/about", "About"], ["/community", "Community"], ["/contact", "Contact"]];
+const left = [["/sports", "Sports"], ["/events", "Events"], ["/programs", "Programs"], ["/gallery", "Gallery"]];
+const right = [["/about", "About"], ["/community", "Community"], ["/contact", "Contact"]];
 
-export default function Header() {
+export default function Header({ notice }) {
   const path = usePathname();
   const [open, setOpen] = useState(false);
   useEffect(() => setOpen(false), [path]);
+  // Right-hand links also appear in the mobile menu (hidden on desktop via .m-only).
+  const item = ([h, l], cls) => <li key={h} className={cls}><Link href={h} aria-current={path.startsWith(h) ? "page" : undefined}>{l}</Link></li>;
   return (
-    <header className="site-head">
-      <div className="wrap">
-        <Link href="/" className="logo" aria-label="FemRise Club home"><img src="/logo-mark.png" alt="FemRise Club" /></Link>
-        <nav aria-label="Main">
-          <ul className={`nav ${open ? "open" : ""}`}>
-            {links.map(([h, l]) => (
-              <li key={h}><Link href={h} aria-current={path.startsWith(h) ? "page" : undefined}>{l}</Link></li>
-            ))}
-          </ul>
-        </nav>
-        <Link href="/community#join" className="btn cta">Join the club</Link>
-        <button className="menu-btn" aria-label="Menu" aria-expanded={open} onClick={() => setOpen(!open)}><span /></button>
-      </div>
-    </header>
+    <>
+      {notice && <Link href={notice.href} className="notice">{notice.text} <span aria-hidden="true">→</span></Link>}
+      <header className="site-head">
+        <div className="wrap">
+          <button className="menu-btn" aria-label="Menu" aria-expanded={open} onClick={() => setOpen(!open)}><span /></button>
+          <nav aria-label="Main" className="nav-l"><ul className={`nav ${open ? "open" : ""}`}>{left.map((l) => item(l))}{right.map((r) => item(r, "m-only"))}</ul></nav>
+          <Link href="/" className="logo" aria-label="FemRise Club home"><img src="/logo-mark.png" alt="FemRise Club" /></Link>
+          <div className="nav-r"><ul className="nav">{right.map((r) => item(r))}</ul><Link href="/community#join" className="btn cta">Join the club</Link></div>
+        </div>
+      </header>
+    </>
   );
 }

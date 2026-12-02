@@ -2,14 +2,17 @@ export const dynamic = "force-dynamic";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import Reveal from "@/components/Reveal";
-import { readDb } from "@/lib/db";
+import { readDb, isUpcoming } from "@/lib/db";
+import { fmtDate } from "@/lib/format";
 export default async function SiteLayout({ children }) {
-  const { site } = await readDb();
+  const { site, events } = await readDb();
+  const next = events.filter((e) => e.published && isUpcoming(e)).sort((a, b) => a.date.localeCompare(b.date))[0];
+  const notice = next && { href: `/events/${next.slug}`, text: `Next up: ${next.title} · ${fmtDate(next.date, { weekday: "short", day: "numeric", month: "short" })} · Registrations open` };
   const ld = { "@context": "https://schema.org", "@type": "SportsOrganization", name: "FemRise Club", slogan: "Driven by Sport. United by Women.", email: site.email, telephone: site.phone, address: { "@type": "PostalAddress", addressLocality: "Hyderabad", addressRegion: "Telangana", addressCountry: "IN" }, sameAs: [`https://www.instagram.com/${site.instagram}`] };
   return (
     <>
       <a href="#main" className="hp">Skip to content</a>
-      <Header />
+      <Header notice={notice} />
       <main id="main">{children}</main>
       <Footer site={site} />
       <a className="wa" href={`https://wa.me/${site.whatsapp}?text=${encodeURIComponent("Hi FemRise! I'd like to know more about your events.")}`} target="_blank" rel="noopener" aria-label="Chat with FemRise on WhatsApp">
