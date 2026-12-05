@@ -88,11 +88,12 @@ Generate each at **3:4** (`--ar 3:4`). The same file also works as the 4:3 card 
 ### 4.1 Wide banner under the headline
 - **Where:** a full-width photo strip (about 60% of the screen tall).
 - **Ratio:** 21:9 · `--ar 21:9`
-- **Upload:** ⚠️ not uploadable in the admin yet; it needs a small code change (see the note at the end).
+- **Upload:** Admin → Website content → *About page banner photo*
 > A wide editorial group portrait of ten Indian women of different ages and body types standing in a loose line on a red running track at golden hour, in coordinated black, cream and deep-red sportswear, some holding a racket, a bat, a swim cap or a riding helmet, relaxed, confident and laughing, shot straight on at chest height, a clear evening sky and the stadium softly blurred behind.
 
 ### 4.2 Founders' portraits (×2)
 - **Ratio:** 4:5 · `--ar 4:5`
+- **Upload:** Admin → Website content → *Founder N → Portrait*
 - ⚠️ For the **real launch, use real photos of the founders**. AI portraits are fine only for the demo, and must never be presented as real people.
 > Editorial portrait of an Indian woman founder in her early 30s, arms loosely crossed, wearing a black athletic jacket over a cream tee, standing courtside at an indoor sports hall, a warm, confident half-smile, soft window light from the side, a dark blurred background, the feel of a magazine profile.
 
@@ -149,7 +150,7 @@ Upload: Admin → Events → edit event → *Cover image* and *Add gallery photo
 
 ## 6. Programs page (×2)
 - **Ratio:** 4:3 · `--ar 4:3`
-- ⚠️ Not uploadable in the admin yet (see the note at the end).
+- **Upload:** Admin → Website content → *Programs page photos*
 
 **Swimming Programme:**
 > A coach in the water guiding an adult Indian woman through her first freestyle strokes at a women-only indoor pool, encouraging and patient, soft morning light through high windows, calm blue water.
@@ -179,5 +180,5 @@ The Gallery fills itself automatically with every **event gallery photo** upload
 
 ---
 
-### Note: two slots are hard-coded
-The **About page banner (4.1)** and the **Programs images (6)** don't have upload fields yet. Ask Claude to "add photo uploads for the About banner and Programs" and they'll be added to Admin → Website content.
+### Every slot is now uploadable
+The About banner, founder portraits and Programs photos have upload fields in **Admin → Website content**, alongside the hero photo.

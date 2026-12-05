@@ -2,7 +2,8 @@ import { readDb } from "@/lib/db";
 import { saveSite } from "@/lib/actions";
 export default async function Content({ searchParams }) {
   const { saved } = await searchParams;
-  const { site } = await readDb();
+  const { site, programs = [] } = await readDb();
+  const Thumb = ({ src }) => (src ? <div className="thumbs"><img src={src} alt="Current" /></div> : <small style={{ color: "var(--mute)" }}>No photo yet, showing the placeholder.</small>);
   const F = ({ k, label, rows }) => <label>{label}{rows ? <textarea name={k} rows={rows} defaultValue={site[k]} /> : <input name={k} defaultValue={site[k]} />}</label>;
   const fs = [...site.founders, {}, {}, {}].slice(0, 3);
   return (
@@ -12,11 +13,14 @@ export default async function Content({ searchParams }) {
       <form action={saveSite} className="f panel" style={{ maxWidth: 820 }}>
         <h3>Homepage</h3>
         <F k="heroTitle" label="Hero headline" /><F k="heroText" label="Hero text" rows={2} />
-        <label>Hero photo<input type="file" name="heroImage" accept="image/*" /></label>
+        <label>Hero photo (16:9)<input type="file" name="heroImage" accept="image/*" /></label><Thumb src={site.heroImage} />
         <F k="intro" label="Short introduction" rows={3} />
         <h3 style={{ marginTop: 16 }}>About page</h3>
+        <label>About page banner photo (21:9, wide)<input type="file" name="aboutImage" accept="image/*" /></label><Thumb src={site.aboutImage} />
         <F k="story" label="Why FemRise was started" rows={5} /><F k="mission" label="Mission" rows={2} /><F k="vision" label="Vision" rows={2} />
-        {fs.map((f, i) => <div key={i} className="two"><label>Founder {i + 1} name<input name={`f${i}name`} defaultValue={f.name} /></label><label>Role<input name={`f${i}role`} defaultValue={f.role} /></label><label style={{ gridColumn: "1/-1" }}>Bio<textarea name={`f${i}bio`} rows={2} defaultValue={f.bio} /></label></div>)}
+        {fs.map((f, i) => <div key={i} className="two"><label>Founder {i + 1} name<input name={`f${i}name`} defaultValue={f.name} /></label><label>Role<input name={`f${i}role`} defaultValue={f.role} /></label><label style={{ gridColumn: "1/-1" }}>Bio<textarea name={`f${i}bio`} rows={2} defaultValue={f.bio} /></label><label>Portrait (4:5)<input type="file" name={`f${i}photo`} accept="image/*" /></label><Thumb src={f.photo} /></div>)}
+        <h3 style={{ marginTop: 16 }}>Programs page photos</h3>
+        {programs.map((p, i) => <div key={i} className="two"><input type="hidden" name={`p${i}present`} value="1" /><label>{p.title} (4:3)<input type="file" name={`p${i}photo`} accept="image/*" /></label><Thumb src={p.image} /></div>)}
         <h3 style={{ marginTop: 16 }}>Contact details</h3>
         <div className="two"><F k="email" label="Email" /><F k="phone" label="Phone (display)" /></div>
         <div className="two"><F k="whatsapp" label="WhatsApp number (digits with country code, e.g. 9190000…)" /><F k="instagram" label="Instagram handle" /></div>
