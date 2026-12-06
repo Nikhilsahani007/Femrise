@@ -36,8 +36,7 @@ export default function RegisterForm({ eventId, price, title }) {
     return (
       <div className="msg ok" role="status">
         <h3 style={{ marginBottom: 8 }}>You're in.</h3>
-        <p style={{ margin: 0 }}>Your spot for {title} is confirmed. Check your email for details; we'll add you to the event WhatsApp group before the day.</p>
-        {state?.demo && <p style={{ margin: "10px 0 0", fontSize: 13 }}>Demo mode: no payment was taken.</p>}
+        <p style={{ margin: 0 }}>Your spot for {title} is confirmed.</p>
         <p style={{ margin: "12px 0 0" }}><Link href="/events">Browse more events</Link></p>
       </div>
     );

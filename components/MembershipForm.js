@@ -5,7 +5,7 @@ import Link from "next/link";
 
 export default function MembershipForm() {
   const [state, action, pending] = useActionState(submitMembership, null);
-  if (state?.ok) return <div className="msg ok" role="status">Thank you for joining the club! Your details have been received by the FemRise team.</div>;
+  if (state?.ok) return <div className="msg ok" role="status">Thank you for joining the club! Your details have been received by the FemRise team.{state.emailAccepted && " A confirmation email is on its way."}</div>;
   return <form action={action} className="f">
     <p>Free community sign-up. No payment required.</p>
     {state?.error && <div className="msg err" role="alert">{state.error}</div>}

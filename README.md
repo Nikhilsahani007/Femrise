@@ -31,8 +31,8 @@ npm run dev                     # http://localhost:3000
 
 | Feature | Without keys (demo) | With keys |
 |---|---|---|
-| Payments | Registration confirms instantly; no money taken | `RAZORPAY_KEY_ID` / `RAZORPAY_KEY_SECRET` opens Razorpay Checkout (UPI, cards, net banking) |
-| Email | Logged to the server console | `RESEND_API_KEY` sends real emails |
+| Payments | Paid registration requires gateway configuration. Free events can confirm immediately | `RAZORPAY_KEY_ID` / `RAZORPAY_KEY_SECRET` opens Razorpay Checkout (UPI, cards, net banking) |
+| Email | Submissions are saved without sending mail | `RESEND_API_KEY` sends real emails |
 | Analytics | Off | `NEXT_PUBLIC_GA_ID` |
 
 ## Project structure
@@ -63,3 +63,9 @@ research/            reference-site research, design direction, brand assets
 6. **Contact details.** WhatsApp number, phone and email in **Admin → Website content** (seeded with placeholders).
 
 Sample events, prices and venues in `data/seed.json` are for demo only.
+
+### Website email
+
+Set `RESEND_API_KEY` and `EMAIL_FROM` in the hosting environment, then redeploy. Use a sender address on a domain verified in Resend. Membership applications and confirmed event bookings send a receipt to the participant. Replies go to femrise.club@gmail.com. Website enquiries notify that inbox, or the address set in `ADMIN_EMAIL`, and organizers can reply directly to the enquirer. Verify delivery with a test signup after deployment.
+
+The temporary homepage photograph is [by SHVETS production on Pexels](https://www.pexels.com/photo/woman-holding-a-badminton-racket-8007076/). Replace it from Admin → Website content → Hero photo.
