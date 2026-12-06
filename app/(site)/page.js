@@ -2,7 +2,7 @@ import { publicContact } from "@/lib/contact";
 import Link from "next/link";
 import Photo from "@/components/Photo";
 import { readDb, isUpcoming } from "@/lib/db";
-import { fmtDate, fmtTime, inr } from "@/lib/format";
+import { fmtDate, fmtTime, inr, programId } from "@/lib/format";
 
 export const dynamic = "force-dynamic";
 
@@ -19,7 +19,7 @@ const Story = ({ e, sport, lead }) => (
   <Link href={`/events/${e.slug}`} className="story reveal">
     <Photo src={e.gallery?.[0] || e.image} className={!e.gallery?.[0] && e.image ? "artwork" : ""} sport={e.sport} pose={sport?.pose} alt={e.title} dark={lead} />
     <span className="label">{sport?.name} · {fmtDate(e.date, { day: "numeric", month: "long", year: "numeric" })}</span>
-    <h3>{e.title}</h3>{lead && <p>{e.recap || intro(e)}</p>}
+    <h3>{e.title}</h3>{(e.recap || intro(e)) && <p className={lead ? "" : "clamp2"}>{e.recap || intro(e)}</p>}
   </Link>
 );
 
@@ -92,9 +92,9 @@ export default async function Home() {
 
       <section className="band tight"><div className="wrap trust">{trust.map(([t, d]) => <div key={t}><b>{t}</b><span>{d}</span></div>)}</div></section>
 
-      {db.programs?.length > 0 && <section className="band paper"><div className="wrap"><div className="head"><div><span className="label">Beyond the meetup</span><h2>Train with <em>purpose.</em></h2></div><Link className="link" href="/programs">All programmes</Link></div><div className="grid2">{db.programs.map((program,i)=> <article key={program.title} className="home-program"><Photo className={program.image || (i===0 && db.events.find(e=>e.id==="swim-program")?.image) ? "artwork" : ""} src={program.image || (i===0 ? db.events.find(e=>e.id==="swim-program")?.image : undefined)} pose={i===0?"swim":"kick"} alt={program.title} /><div><span className="label">{program.status}</span><h3>{program.title}</h3><p>{program.text}</p><Link className="link" href="/programs">Explore programme</Link></div></article>)}</div></div></section>}
+      {db.programs?.length > 0 && <section className="band paper"><div className="wrap"><div className="head"><div><span className="label">Beyond the meetup</span><h2>Train with <em>purpose.</em></h2></div><Link className="link" href="/programs">All programmes</Link></div><div className="grid2">{db.programs.map((program,i)=> <article key={program.title} className="home-program"><Photo className={program.image || (i===0 && db.events.find(e=>e.id==="swim-program")?.image) ? "artwork" : ""} src={program.image || (i===0 ? db.events.find(e=>e.id==="swim-program")?.image : undefined)} pose={i===0?"swim":"kick"} alt={program.title} /><div><span className="label">{program.status}</span><h3>{program.title}</h3><p>{program.text}</p><Link className="link" href={`/programs#${programId(program.title)}`}>Explore programme</Link></div></article>)}</div></div></section>}
       {past.some(e=>e.gallery?.length) && <section className="band"><div className="wrap"><div className="head"><div><span className="label">Through our lens</span><h2>A club in <em>motion.</em></h2></div><Link className="link" href="/gallery">View gallery</Link></div><div className="home-gallery">{past.flatMap(e=>(e.gallery||[]).map((src,i)=>({src,e,i}))).slice(0,4).map(({src,e,i})=><Link key={e.id+"-"+i} href={`/gallery?e=${e.slug}`}><Photo src={src} alt={e.title}/></Link>)}</div></div></section>}
-      <section className="band tight paper"><div className="wrap home-collab"><div><span className="label">Build with us</span><h3>Create with FemRise.</h3></div><Link className="link" href="/collaborate">For influencers and creators</Link></div></section>
+      <section className="band paper"><div className="wrap home-collab"><div><span className="label">Build with us</span><h3>Create with FemRise.</h3></div><Link className="link" href="/collaborate">For influencers and creators</Link></div></section>
 
       <section className="closing" id="join">
         <Photo pose="racket" dark alt="" />

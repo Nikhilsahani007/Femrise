@@ -10,7 +10,7 @@ export default function Footer({ site }) {
             <img className="logo" src="/logo-mark.png" alt="FemRise Club" />
             <p>A women's sports club in {site.city.split(",")[0]}.</p>
           </div>
-          <div><h4>Explore</h4><ul><li><Link href="/sports">Sports</Link></li><li><Link href="/events">Events</Link></li><li><Link href="/programs">Programs</Link></li><li><Link href="/gallery">Gallery</Link></li></ul></div>
+          <div><h4>Explore</h4><ul><li><Link href="/sports">Sports</Link></li><li><Link href="/events">Events</Link></li><li><Link href="/programs">Programmes</Link></li><li><Link href="/gallery">Gallery</Link></li></ul></div>
           <div><h4>Club</h4><ul><li><Link href="/about">About us</Link></li><li><Link href="/community#join">Join FemRise</Link></li><li><Link href="/collaborate">Collaborate</Link></li><li><Link href="/community#faq">FAQ</Link></li></ul></div>
           <div><h4>Contact</h4><ul>
             <li><a href={`https://www.instagram.com/${site.instagram}`} target="_blank" rel="noopener">Instagram @{site.instagram}</a></li>
