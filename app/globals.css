@@ -264,3 +264,15 @@ form.f{display:grid;gap:16px}
 .promo .x{position:absolute;top:8px;right:8px;width:44px;height:44px;border:0;background:var(--bg);color:var(--ink);font-size:28px;line-height:1;cursor:pointer;z-index:1}
 @media (max-width:640px){.promo{grid-template-columns:1fr}.promo img{aspect-ratio:auto;max-height:46svh;object-position:top}}
 .hero .photo>img{object-position:top}
+
+/* Event and programme artwork must remain fully visible, including poster text. */
+.photo.artwork{background:var(--paper)}
+.photo.artwork>img{object-fit:contain;object-position:center;transform:none}
+a:hover .photo.artwork>img{transform:none}
+.hero.event-hero .artwork{min-height:0;display:flex;align-items:center;justify-content:center;padding:clamp(16px,3vw,40px)}
+.hero.event-hero .artwork>img{position:relative;inset:auto;width:auto;height:auto;max-width:100%;max-height:min(74svh,680px);object-fit:contain;object-position:center}
+@media(max-width:960px){
+  .hero.event-hero{min-height:0!important}
+  .hero.event-hero .artwork{min-height:0;order:-1;padding:20px}
+  .hero.event-hero .artwork>img{max-height:70svh}
+}
