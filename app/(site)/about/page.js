@@ -11,7 +11,7 @@ export default async function About() {
         <div><span className="label">About FemRise</span><h1 style={{ marginTop: 14 }}>Champions of the first try.</h1></div>
         <p className="lede">{site.intro}</p>
       </div></section>
-      <Photo pose="run" alt="FemRise members" style={{ height: "min(60vh,560px)" }} />
+      <Photo src={site.aboutImage} pose="run" alt="FemRise members" style={{ height: "min(60vh,560px)" }} />
       <section className="band"><div className="wrap grid2">
         <div><span className="label">Why we started</span><h2 style={{ marginTop: 12 }}>It started with no one to go with.</h2></div>
         <div><p className="lede">{site.story}</p></div>
