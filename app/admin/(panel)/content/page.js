@@ -13,7 +13,7 @@ export default async function Content({ searchParams }) {
       <form action={saveSite} className="f panel" style={{ maxWidth: 820 }}>
         <h3>Homepage</h3>
         <F k="heroTitle" label="Hero headline" /><F k="heroText" label="Hero text" rows={2} />
-        <label>Hero photo (16:9)<input type="file" name="heroImage" accept="image/*" /></label><Thumb src={site.heroImage} />
+        <label>Hero photo (16:9)<input type="file" name="heroImage" accept="image/*" /></label><Thumb src={site.campaignImage || "/badminton-hero.webp"} />
         <F k="intro" label="Short introduction" rows={3} />
         <h3 style={{ marginTop: 16 }}>About page</h3>
         <label>About page banner photo (21:9, wide)<input type="file" name="aboutImage" accept="image/*" /></label><Thumb src={site.aboutImage} />

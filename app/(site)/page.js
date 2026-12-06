@@ -44,7 +44,7 @@ export default async function Home() {
           <div className="home-index"><span>01 / The club</span><span>Sport • Community • Confidence</span></div>
         </div>
         <div className="home-editorial-media" data-motion-hero>
-          <Photo src={site.heroImage} pose="run" alt="FemRise sports campaign" priority />
+          <Photo src={site.campaignImage || "/badminton-hero.webp"} className={site.campaignImage ? "" : "badminton-hero"} alt={site.campaignImage ? "FemRise sports campaign" : "A woman preparing a badminton shot on an indoor court"} priority />
           <div className="home-image-caption"><span>FEMRISE / HYDERABAD</span><span>Find your people.</span></div>
         </div>
       </section>
