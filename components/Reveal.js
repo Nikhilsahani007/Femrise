@@ -1,14 +1,36 @@
 "use client";
 import {useEffect} from "react";
 import {usePathname,useSearchParams} from "next/navigation";
+import {gsap} from "gsap";
+import {ScrollTrigger} from "gsap/dist/ScrollTrigger";
 export default function Reveal(){
  const path=usePathname();const search=useSearchParams().toString();
  useEffect(()=>{
-  if(!("IntersectionObserver" in window)||window.matchMedia("(prefers-reduced-motion: reduce)").matches)return;
-  const els=[...document.querySelectorAll("main .reveal:not(.in)")];
-  const io=new IntersectionObserver(entries=>entries.forEach(x=>{if(x.isIntersecting){x.target.classList.add("in");io.unobserve(x.target);}}),{rootMargin:"0px 0px -3% 0px"});
-  els.forEach(el=>{if(el.getBoundingClientRect().top>window.innerHeight){el.classList.add("reveal-ready");io.observe(el);}else el.classList.add("in");});
-  return()=>{io.disconnect();els.forEach(el=>el.classList.remove("reveal-ready"));};
+  const main=document.querySelector("#main");if(!main)return;
+  gsap.registerPlugin(ScrollTrigger);
+  const mm=gsap.matchMedia();
+  mm.add("(prefers-reduced-motion: no-preference)",()=>{
+   const hero=main.querySelector(".home-editorial");
+   if(hero && window.scrollY<100){
+    const copy=hero.querySelector(".home-editorial-copy");
+    const targets=copy ? Array.from(copy.children) : [];
+    const media=hero.querySelector("[data-motion-hero] > .photo");
+    const tl=gsap.timeline({defaults:{ease:"power3.out"}});
+    if(targets.length)tl.from(targets,{y:22,opacity:0,duration:.8,stagger:.085,clearProps:"opacity,transform"},0);
+    if(media)tl.from(media,{clipPath:"inset(0 0 0 12%)",opacity:.65,duration:1.15,clearProps:"clipPath,opacity"},0);
+   }
+   main.querySelectorAll(".reveal, .head, .home-program, .home-gallery > a, .editorial-intro").forEach(el=>{
+    if(el.closest(".home-editorial") || el.getBoundingClientRect().top<window.innerHeight+25)return;
+    gsap.from(el,{y:24,opacity:0,duration:.7,ease:"power2.out",clearProps:"opacity,transform",scrollTrigger:{trigger:el,start:"top 94%",once:true}});
+   });
+  },main);
+  mm.add("(min-width: 961px) and (prefers-reduced-motion: no-preference)",()=>{
+   const media=main.querySelector(".home-editorial-media > .photo > img");
+   if(media)gsap.fromTo(media,{scale:1.08,yPercent:-2},{scale:1.08,yPercent:2,ease:"none",scrollTrigger:{trigger:media.closest(".home-editorial"),start:"top top",end:"bottom top",scrub:.6}});
+  },main);
+  const refresh=()=>ScrollTrigger.refresh();
+  main.addEventListener("load",refresh,true);
+  return()=>{main.removeEventListener("load",refresh,true);mm.revert();};
  },[path,search]);
  return null;
 }

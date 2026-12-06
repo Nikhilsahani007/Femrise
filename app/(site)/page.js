@@ -36,13 +36,13 @@ export default async function Home() {
       <section className="home-editorial">
         <div className="home-editorial-copy">
           <span className="label">Hyderabad / A women’s sports club</span>
-          <h1><Title text={site.heroTitle || "Driven by sport. United by women."} /></h1>
+          <h1 data-motion-title><Title text={site.heroTitle || "Driven by sport. United by women."} /></h1>
           <p className="lede">{site.heroText}</p>
           <div className="row"><Link className="btn" href="/events">Explore experiences <span aria-hidden="true">↗</span></Link><Link className="link" href="/community#join">Join the club</Link></div>
           <div className="home-index"><span>01 / The club</span><span>Sport • Community • Confidence</span></div>
         </div>
-        <div className="home-editorial-media">
-          <Photo src={site.heroImage || past.find(e => e.gallery?.length)?.gallery[0]} pose="run" alt="FemRise women’s sports community" priority />
+        <div className="home-editorial-media" data-motion-hero>
+          <Photo src={site.heroImage} pose="run" alt="FemRise sports campaign" priority />
           <div className="home-image-caption"><span>FEMRISE / HYDERABAD</span><span>Find your people.</span></div>
         </div>
       </section>
@@ -97,7 +97,7 @@ export default async function Home() {
       <section className="band tight paper"><div className="wrap home-collab"><div><span className="label">Build with us</span><h3>Good things happen together.</h3></div><Link className="link" href="/collaborate">Partner with FemRise</Link></div></section>
 
       <section className="closing" id="join">
-        <Photo src={past.find(e=>e.gallery?.length)?.gallery[1] || past.find(e=>e.gallery?.length)?.gallery[0]} pose="racket" dark alt="" />
+        <Photo pose="racket" dark alt="" />
         <div className="in">
           <span className="label">Play with us</span>
           <h2>Your team is <em>waiting.</em></h2>
