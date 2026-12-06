@@ -7,3 +7,5 @@ public/uploads/*
 !.env.example
 *.zip
 data/backup-*.json
+
+.vercel
