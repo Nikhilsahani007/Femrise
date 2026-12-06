@@ -8,7 +8,7 @@ export default function EventCard({ e, sport, past }) {
   return (
     <article className="ev reveal">
       <Link href={`/events/${e.slug}`} tabIndex={-1} aria-hidden="true">
-        <Photo className={past && e.gallery?.[0] ? "" : e.image || e.gallery?.[0] ? "artwork" : ""} src={past ? e.gallery?.[0] || e.image : e.image || e.gallery?.[0]} pose={sport?.pose} alt={e.title} dark={past}>
+        <Photo className={past && e.gallery?.[0] ? "" : e.image || e.gallery?.[0] ? "artwork" : ""} src={past ? e.gallery?.[0] || e.image : e.image || e.gallery?.[0]} sport={e.sport} pose={sport?.pose} alt={e.title} dark={past}>
           
         </Photo>
       </Link>

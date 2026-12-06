@@ -17,7 +17,7 @@ function Title({ text }) {
 const intro = (e) => (e.description || "").split(/\n\s*\n/)[0];
 const Story = ({ e, sport, lead }) => (
   <Link href={`/events/${e.slug}`} className="story reveal">
-    <Photo src={e.gallery?.[0] || e.image} className={!e.gallery?.[0] && e.image ? "artwork" : ""} pose={sport?.pose} alt={e.title} dark={lead} />
+    <Photo src={e.gallery?.[0] || e.image} className={!e.gallery?.[0] && e.image ? "artwork" : ""} sport={e.sport} pose={sport?.pose} alt={e.title} dark={lead} />
     <span className="label">{sport?.name} · {fmtDate(e.date, { day: "numeric", month: "long", year: "numeric" })}</span>
     <h3>{e.title}</h3>{lead && <p>{e.recap || intro(e)}</p>}
   </Link>
@@ -35,17 +35,15 @@ export default async function Home() {
 
   return (
     <>
-      <section className="home-editorial">
-        <div className="home-editorial-copy">
+      <section className="campaign-hero">
+        <div className="campaign-copy">
           <span className="label">Hyderabad / A women’s sports club</span>
           <h1 data-motion-title><Title text={!site.heroTitle || /^Driven by sports?\. United by women\.?$/i.test(site.heroTitle.trim()) ? "Driven by Sport. United by Women." : site.heroTitle} /></h1>
           <p className="lede">{site.heroText}</p>
-          <div className="row"><Link className="btn" href="/events">Explore experiences <span aria-hidden="true">↗</span></Link><Link className="link" href="/community#join">Join the club</Link></div>
-          <div className="home-index"><span>01 / The club</span><span>Sport • Community • Confidence</span></div>
+          <div className="row"><Link className="btn" href="/events">Find a session <span aria-hidden="true">↗</span></Link><Link className="link" href="/community#join">Join the club</Link></div>
         </div>
-        <div className="home-editorial-media" data-motion-hero>
-          <Photo src={site.campaignImage || "/badminton-hero.webp"} className={site.campaignImage ? "" : "badminton-hero"} alt={site.campaignImage ? "FemRise sports campaign" : "A woman preparing a badminton shot on an indoor court"} priority />
-          <div className="home-image-caption"><span>FEMRISE / HYDERABAD</span><span>Find your people.</span></div>
+        <div className="campaign-media" data-motion-hero>
+          <Photo src={site.campaignImage || "/sport/swimming.webp"} alt={site.campaignImage ? "FemRise sports campaign" : "A swimmer mid-stroke in a sunlit pool"} priority />
         </div>
       </section>
       <div className="home-values"><span>Women only</span><span>All experience levels</span><span>Sport without judgement</span><span>Made for community</span></div>
@@ -53,7 +51,7 @@ export default async function Home() {
       {next && <section className="band paper"><div className="wrap">
         <div className="head"><div><span className="label">Next up</span><h2 style={{ marginTop: 12, marginBottom: 0 }}>Save your <em>spot.</em></h2></div><Link className="link" href="/events">All events</Link></div>
         <article className="feature reveal">
-          <Link href={`/events/${next.slug}`} tabIndex={-1} aria-hidden="true" style={{ display: "grid" }}><Photo className={next.image || next.gallery?.[0] ? "artwork" : ""} src={next.image || next.gallery?.[0]} pose={sp(next.sport)?.pose} alt={next.title} /></Link>
+          <Link href={`/events/${next.slug}`} tabIndex={-1} aria-hidden="true" style={{ display: "grid" }}><Photo className={next.image || next.gallery?.[0] ? "artwork" : ""} src={next.image || next.gallery?.[0]} sport={next.sport} pose={sp(next.sport)?.pose} alt={next.title} /></Link>
           <div className="b">
             <span className="label">{sp(next.sport)?.name || "Event"}</span>
             <h3>{next.title}</h3>
@@ -73,7 +71,7 @@ export default async function Home() {
       <section className="band"><div className="wrap">
         <div className="head"><div><span className="label">Explore</span><h2 style={{ marginTop: 12, marginBottom: 0 }}>Pick your <em>sport.</em></h2></div><Link className="link" href="/sports">All sports</Link></div>
         <div className="rail">
-          {active.map((s, i) => <Link key={s.slug} href={`/sports/${s.slug}`} className="sport reveal"><Photo src={s.image || past.find(e => e.sport === s.slug && e.gallery?.length)?.gallery[0]} pose={s.pose} alt={s.name} dark={i % 2 === 1} /><small>{String(i + 1).padStart(2, "0")}</small><span>{s.name}</span></Link>)}
+          {active.map((s, i) => <Link key={s.slug} href={`/sports/${s.slug}`} className="sport reveal"><Photo src={s.image || past.find(e => e.sport === s.slug && e.gallery?.length)?.gallery[0]} sport={s.slug} pose={s.pose} alt={s.name} dark={i % 2 === 1} /><small>{String(i + 1).padStart(2, "0")}</small><span>{s.name}</span></Link>)}
         </div>
       </div></section>
 

@@ -17,7 +17,7 @@ export default async function EditSport({ params }) {
         <label>Short description<textarea name="blurb" rows={3} defaultValue={s.blurb} /></label>
         <div className="two">
           <label>Photo<input type="file" name="image" accept="image/*" /></label>
-          <label>Placeholder figure (used until a photo is uploaded)<select name="pose" defaultValue={s.pose}>{poseNames.map((p) => <option key={p}>{p}</option>)}</select></label>
+          <label>Default sports photograph<select name="pose" defaultValue={s.pose}>{poseNames.map((p) => <option key={p}>{p}</option>)}</select></label>
         </div>
         {s.image && <div className="thumbs"><img src={s.image} alt="" /></div>}
         <label className="check"><input type="checkbox" name="active" defaultChecked={s.active} /> Active (untick to show as "Coming soon")</label>

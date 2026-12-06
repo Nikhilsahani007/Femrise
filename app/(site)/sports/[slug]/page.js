@@ -20,7 +20,7 @@ export default async function Sport({ params }) {
       <section className="hero" style={{ minHeight: "min(70vh,640px)" }}>
         <div className="copy"><Link href="/sports" className="label" style={{ textDecoration: "none" }}>← All sports</Link><h1>{s.name}</h1><p className="lede">{s.blurb}</p>
           <div className="row"><Link className="btn" href="#sessions">Upcoming sessions</Link></div></div>
-        <Photo src={s.image || db.events.find(e=>e.published && e.sport===slug && e.gallery?.length)?.gallery[0]} pose={s.pose} alt={s.name} priority />
+        <Photo src={s.image || db.events.find(e=>e.published && e.sport===slug && e.gallery?.length)?.gallery[0]} sport={s.slug} pose={s.pose} alt={s.name} priority />
       </section>
       <section className="band"><div className="wrap grid3">
         <div><h3>Who it's for</h3><p>Complete beginners and women returning after a break. No fitness test, no judgement.</p></div>
