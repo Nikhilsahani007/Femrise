@@ -11,7 +11,7 @@ export default async function Programs() {
       {programs.map((p, i) => (
         <section key={p.title} className={`band ${i % 2 ? "paper" : ""}`} style={{ paddingTop: i ? undefined : 0 }}><div className="wrap grid2" style={{ alignItems: "center" }}>
           <Photo src={p.image} pose={i ? "kick" : "swim"} dark={i % 2 === 1} alt={p.title} style={{ aspectRatio: "4/3", order: i % 2 }} />
-          <div><span className="badge">{p.status}</span><h2 style={{ marginTop: 14 }}>{p.title}</h2><p className="lede">{p.text}</p><Link className="btn" href={i ? "/collaborate" : "/events?sport=swimming"}>{i ? "Bring it to your school" : "See swim sessions"}</Link></div>
+          <div><span className="badge">{p.status}</span><h2 style={{ marginTop: 14 }}>{p.title}</h2><p className="lede">{p.text}</p><Link className="btn" href={i ? "/collaborate" : "/events?show=past&sport=swimming"}>{i ? "Bring it to your school" : "Explore past swim sessions"}</Link></div>
         </div></section>
       ))}
     </>
