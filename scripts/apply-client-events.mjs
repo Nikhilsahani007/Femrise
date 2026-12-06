@@ -11,8 +11,8 @@ for(const id of ["smash-slay","swim-dine","ride-rise","swim-program"]){
  const source=seed.events.find(e=>e.id===id);const current=db.events.find(e=>e.id===id);
  if(!current){db.events.push(source);continue;}
  if(id==="smash-slay"){for(const k of ["start","end","venue","recap"])current[k]=source[k];}
- if(id==="swim-dine"&&!current.recap)current.recap=source.recap;
- if(id==="swim-program")current.published=false;
+ if(id==="swim-dine"){for(const k of ["date","start","end","price","priceNote","description"])current[k]=source[k];if(!current.recap)current.recap=source.recap;}
+ if(id==="swim-program"){current.published=false;current.description=source.description;}
  if(id==="ride-rise"){for(const k of ["date","start","end","venue","venueLink","description","inclusions"])current[k]=source[k];if(!current.image)current.image=source.image;}
 }
 console.log("Targeted event update prepared. Existing registrations, enquiries, images and unrelated events retained.");

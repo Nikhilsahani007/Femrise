@@ -22,7 +22,7 @@ export default async function EventPage({ params }) {
   const [intro, ...more] = (e.description || "").split(/\n\s*\n/).map((p) => p.trim()).filter(Boolean);
   // Inclusion lines may be "Title – explanation".
   const incl = (e.inclusions || []).map((s) => s.split(/\s[–-]\s/));
-  const ld = { "@context": "https://schema.org", "@type": "SportsEvent", name: e.title, startDate: e.start ? `${e.date}T${e.start}:00+05:30` : e.date, ...(e.end && { endDate: `${e.date}T${e.end}:00+05:30` }), location: { "@type": "Place", name: e.venue, address: "Hyderabad, India" }, organizer: { "@type": "Organization", name: "FemRise Club" }, offers: { "@type": "Offer", price: e.price, priceCurrency: "INR", availability: left ? "https://schema.org/InStock" : "https://schema.org/SoldOut" } };
+  const ld = { "@context": "https://schema.org", "@type": "SportsEvent", name: e.title, startDate: e.start ? `${e.date}T${e.start}:00+05:30` : e.date, ...(e.end && { endDate: `${e.date}T${e.end}:00+05:30` }), location: { "@type": "Place", name: e.venue, address: "Hyderabad, India" }, organizer: { "@type": "Organization", name: "FemRise Club" }, ...(upcoming && { offers: { "@type": "Offer", price: e.price, priceCurrency: "INR", availability: left ? "https://schema.org/InStock" : "https://schema.org/SoldOut" } }) };
   return (
     <>
       <section className="hero" style={{ minHeight: "min(72vh,680px)" }}>
@@ -41,7 +41,7 @@ export default async function EventPage({ params }) {
             <tr><th>Date</th><td>{fmtDate(e.date, { weekday: "long", day: "numeric", month: "long", year: "numeric" })}</td></tr>
             {e.start && <tr><th>Time</th><td>{fmtTime(e.start)}{e.end ? ` – ${fmtTime(e.end)}` : " onwards"}</td></tr>}
             <tr><th>Venue</th><td>{e.venue}<br /><a href={e.venueLink || `https://www.google.com/maps/search/${encodeURIComponent(e.venue + " Hyderabad")}`} target="_blank" rel="noopener">Open in Maps</a></td></tr>
-            {(upcoming || e.id !== "swim-dine") && <tr><th>Price</th><td>{inr(e.price)} {e.priceNote || "per person"}</td></tr>}
+            <tr><th>Price</th><td>{inr(e.price)} {e.priceNote || "per person"}</td></tr>
             {upcoming && <tr><th>Seats</th><td>{left ? `${left} spots available` : "Fully booked"}</td></tr>}
           </tbody></table></div>
           {e.recap && <><h3 style={{ marginTop: 32 }}>Recap</h3><p className="lede">{e.recap}</p></>}
