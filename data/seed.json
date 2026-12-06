@@ -29,7 +29,7 @@
     {
       "id": "ride-rise", "slug": "ride-and-rise", "title": "Ride & Rise", "sport": "horse-riding",
       "date": "2026-12-13", "start": "13:00", "end": "17:00", "venue": "Stallion Horse Riding Academy", "venueLink": "https://share.google/1Szp4NHoNmRU3rGxi",
-      "price": 1499, "capacity": 20,
+      "price": 1499, "capacity": 20, "image": "/events/ride-and-rise.jpg",
       "inclusions": [
         "Introduction to horsemanship – Get introduced to the world of horses, understand their behaviour and learn the basics of interacting with them.",
         "Guided carrot feeding – Get up close with the horses and enjoy a guided feeding experience. Carrots are included!",

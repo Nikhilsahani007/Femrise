@@ -1,6 +1,7 @@
 import Link from "next/link";
 import Photo from "@/components/Photo";
 import EnquiryForm from "@/components/EnquiryForm";
+import EventPopup from "@/components/EventPopup";
 import { readDb, isUpcoming } from "@/lib/db";
 import { fmtDate, fmtTime, inr } from "@/lib/format";
 
@@ -34,6 +35,7 @@ export default async function Home() {
 
   return (
     <>
+      {next && <EventPopup event={next} when={`${fmtDate(next.date, { weekday: "short", day: "numeric", month: "short" })}${next.start ? ` · ${fmtTime(next.start)}${next.end ? `–${fmtTime(next.end)}` : ""}` : ""}`} />}
       <section className="cover">
         <Photo src={site.heroImage} pose="run" alt="Women playing sport with FemRise" priority />
         <div className="in">
