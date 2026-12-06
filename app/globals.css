@@ -385,3 +385,37 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var
  .site-head .nav-l .nav.open{animation:menu-enter .24s ease-out}
  @keyframes menu-enter{from{opacity:.65;transform:translateY(-6px)}to{opacity:1;transform:none}}
 }
+
+.campaign-hero {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  align-items: end;
+  min-height: clamp(520px, 78svh, 850px);
+  background: #112626;
+  color: #fffdf4;
+  overflow: hidden;
+}
+.campaign-media, .campaign-media > .photo, .campaign-hero::after {
+  position: absolute;
+  inset: 0;
+}
+.campaign-media { z-index: -2 }
+.campaign-media img { height: 100%; width: 100%; object-fit: cover; object-position: 50% 47% }
+.campaign-hero::after {
+  content: "";
+  z-index: -1;
+  background: linear-gradient(90deg, rgb(7 20 23 / 87%), transparent 78%), linear-gradient(0deg, rgb(7 20 23 / 65%), transparent 65%);
+}
+.campaign-copy { padding: clamp(32px, 6vw, 96px); max-width: 55rem }
+.campaign-copy .label, .campaign-copy .lede, .campaign-copy .link { color: inherit }
+.campaign-copy h1 { margin: .23em 0; color: inherit; font-size: clamp(52px, 6.4vw, 112px); line-height: .97; letter-spacing: -.045em }
+.campaign-copy h1 em { display: block }
+.campaign-copy .lede { max-width: 39ch; margin: 1rem 0 1.5rem }
+.campaign-copy .btn { background: #fffdf4; color: #7d1111 }
+.campaign-copy a:focus-visible { outline: 3px solid white; outline-offset: 4px }
+@media (max-width: 640px) {
+  .campaign-hero { min-height: min(740px, 85svh) }
+  .campaign-copy { padding: 125px 20px 32px }
+  .campaign-hero::after { background: linear-gradient(0deg, rgb(4 16 20 / 96%), rgb(4 16 20 / 76%) 40%, transparent 87%) }
+}

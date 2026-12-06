@@ -12,7 +12,7 @@ export default async function Sports() {
       <div className="grid3 sport-catalogue">
         {sports.map((s, i) => (
           <Link key={s.slug} href={`/sports/${s.slug}`} style={{ textDecoration: "none" }} className="reveal sport-tile">
-            <Photo src={s.image || events.find(e=>e.published && e.sport===s.slug && e.gallery?.length)?.gallery[0]} pose={s.pose} dark={i % 2 === 1} alt={s.name} style={{ aspectRatio: "4/3", marginBottom: 16 }} />
+            <Photo src={s.image || events.find(e=>e.published && e.sport===s.slug && e.gallery?.length)?.gallery[0]} sport={s.slug} pose={s.pose} dark={i % 2 === 1} alt={s.name} style={{ aspectRatio: "4/3", marginBottom: 16 }} />
             <span className="label">Sport {String(i+1).padStart(2,"0")}</span><h3>{s.name} {!s.active && <span className="badge">Coming soon</span>}</h3>
             <p style={{ color: "var(--mute)", marginTop: 8 }}>{s.blurb}</p><span className="link">Explore sport ↗</span>
           </Link>

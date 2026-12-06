@@ -10,9 +10,9 @@ export default function Reveal(){
   gsap.registerPlugin(ScrollTrigger);
   const mm=gsap.matchMedia();
   mm.add("(prefers-reduced-motion: no-preference)",()=>{
-   const hero=main.querySelector(".home-editorial");
+   const hero=main.querySelector(".campaign-hero");
    if(hero && window.scrollY<100){
-    const copy=hero.querySelector(".home-editorial-copy");
+    const copy=hero.querySelector(".campaign-copy");
     const targets=copy ? Array.from(copy.children) : [];
     const media=hero.querySelector("[data-motion-hero] > .photo");
     const tl=gsap.timeline({defaults:{ease:"power3.out"}});
@@ -20,13 +20,13 @@ export default function Reveal(){
     if(media)tl.from(media,{clipPath:"inset(0 0 0 12%)",opacity:.65,duration:1.15,clearProps:"clipPath,opacity"},0);
    }
    main.querySelectorAll(".reveal, .head, .home-program, .home-gallery > a, .editorial-intro").forEach(el=>{
-    if(el.closest(".home-editorial") || el.getBoundingClientRect().top<window.innerHeight+25)return;
+    if(el.closest(".campaign-hero") || el.getBoundingClientRect().top<window.innerHeight+25)return;
     gsap.from(el,{y:24,opacity:0,duration:.7,ease:"power2.out",clearProps:"opacity,transform",scrollTrigger:{trigger:el,start:"top 94%",once:true}});
    });
   },main);
   mm.add("(min-width: 961px) and (prefers-reduced-motion: no-preference)",()=>{
-   const media=main.querySelector(".home-editorial-media > .photo > img");
-   if(media)gsap.fromTo(media,{scale:1.08,yPercent:-2},{scale:1.08,yPercent:2,ease:"none",scrollTrigger:{trigger:media.closest(".home-editorial"),start:"top top",end:"bottom top",scrub:.6}});
+   const media=main.querySelector(".campaign-media > .photo > img");
+   if(media)gsap.fromTo(media,{scale:1.08,yPercent:-2},{scale:1.08,yPercent:2,ease:"none",scrollTrigger:{trigger:media.closest(".campaign-hero"),start:"top top",end:"bottom top",scrub:.6}});
   },main);
   const refresh=()=>ScrollTrigger.refresh();
   main.addEventListener("load",refresh,true);

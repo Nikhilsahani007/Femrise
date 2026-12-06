@@ -32,7 +32,7 @@ export default async function EventPage({ params }) {
           <p className="lede">{intro}</p>
           {upcoming && <div className="row"><a className="btn" href="#register">{left ? `Save your spot · ${inr(e.price)}` : "Join the waitlist"}</a></div>}
         </div>
-        <Photo className={e.image || e.gallery?.[0] ? "artwork" : ""} src={e.image || e.gallery?.[0]} pose={sport?.pose} alt={e.title} dark={!upcoming} priority />
+        <Photo className={e.image || e.gallery?.[0] ? "artwork" : ""} src={e.image || e.gallery?.[0]} sport={e.sport} pose={sport?.pose} alt={e.title} dark={!upcoming} priority />
       </section>
       <section className="band event-body"><div className="wrap grid2">
         <div>

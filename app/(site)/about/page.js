@@ -31,7 +31,7 @@ export default async function About() {
       </div></section>
       {founders.length > 0 && <section className="band paper"><div className="wrap">
         <span className="label">Founders</span><h2 style={{ marginTop: 12, marginBottom: 30 }}>The people behind FemRise</h2>
-        <div className="grid3">{founders.map((f, i) => <div key={i} className="reveal"><Photo src={f.photo} pose="run" dark={i % 2 === 1} alt={f.name} style={{ aspectRatio: "4/5", marginBottom: 16 }} /><h3>{f.name}</h3><p className="label" style={{ margin: "8px 0" }}>{f.role}</p><p>{f.bio}</p></div>)}</div>
+        <div className="grid3">{founders.map((f, i) => <div key={i} className="reveal">{f.photo && <Photo src={f.photo} pose="run" dark={i % 2 === 1} alt={f.name} style={{ aspectRatio: "4/5", marginBottom: 16 }} />}<h3>{f.name}</h3><p className="label" style={{ margin: "8px 0" }}>{f.role}</p><p>{f.bio}</p></div>)}</div>
       </div></section>}
       <section className="band"><div className="wrap row" style={{ justifyContent: "space-between" }}><h2 style={{ margin: 0 }}>Come play with us.</h2><Link className="btn" href="/events">See upcoming events</Link></div></section>
     </>
