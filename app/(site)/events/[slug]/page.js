@@ -41,8 +41,8 @@ export default async function EventPage({ params }) {
             <tr><th>Date</th><td>{fmtDate(e.date, { weekday: "long", day: "numeric", month: "long", year: "numeric" })}</td></tr>
             {e.start && <tr><th>Time</th><td>{fmtTime(e.start)}{e.end ? ` – ${fmtTime(e.end)}` : " onwards"}</td></tr>}
             <tr><th>Venue</th><td>{e.venue}<br /><a href={e.venueLink || `https://www.google.com/maps/search/${encodeURIComponent(e.venue + " Hyderabad")}`} target="_blank" rel="noopener">Open in Maps</a></td></tr>
-            <tr><th>Price</th><td>{inr(e.price)} {e.priceNote || "per person"}</td></tr>
-            {upcoming && <tr><th>Seats</th><td>{left ? `${left} of ${e.capacity} left` : "Fully booked"}</td></tr>}
+            {(upcoming || e.id !== "swim-dine") && <tr><th>Price</th><td>{inr(e.price)} {e.priceNote || "per person"}</td></tr>}
+            {upcoming && <tr><th>Seats</th><td>{left ? `${left} spots available` : "Fully booked"}</td></tr>}
           </tbody></table></div>
           {e.recap && <><h3 style={{ marginTop: 32 }}>Recap</h3><p className="lede">{e.recap}</p></>}
         </div>

@@ -17,7 +17,7 @@ export default function EventCard({ e, sport, past }) {
         <h3><Link href={`/events/${e.slug}`}>{e.title}</Link></h3>
         <ul className="meta"><li><Cal />{when(e)}</li><li><Pin />{e.venue}</li></ul>
         <div className="foot">
-          {past ? <><Link href={`/events/${e.slug}`} className="recap">Recap</Link><Link href={`/events/${e.slug}#photos`} className="more">See photos →</Link></>
+          {past ? <><Link href={`/events/${e.slug}`} className="recap">Recap</Link>{e.gallery?.length > 0 && <Link href={`/events/${e.slug}#photos`} className="more">See photos →</Link>}</>
             : <><span className="price">{inr(e.price)}</span><Link className="btn" href={`/events/${e.slug}#register`}>Register</Link></>}
         </div>
       </div>

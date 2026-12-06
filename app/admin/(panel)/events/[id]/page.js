@@ -15,7 +15,7 @@ export default async function EditEvent({ params }) {
         <label>Title *<input name="title" defaultValue={e.title} required /></label>
         <div className="two">
           <label>Sport<select name="sport" defaultValue={e.sport}>{db.sports.map((s) => <option key={s.slug} value={s.slug}>{s.name}</option>)}</select></label>
-          <label>Date *<input type="date" name="date" defaultValue={e.date} required /></label>
+          <label>{e.id === "swim-program" ? "Programme date (optional)" : "Date *"}<input type="date" name="date" defaultValue={e.date} required={e.id !== "swim-program"} /></label>
         </div>
         <div className="two"><label>Start time<input type="time" name="start" defaultValue={e.start} /></label><label>End time<input type="time" name="end" defaultValue={e.end} /></label></div>
         <div className="two"><label>Venue<input name="venue" defaultValue={e.venue} /></label><label>Venue map link (optional)<input name="venueLink" type="url" defaultValue={e.venueLink} placeholder="https://" /></label></div>
@@ -30,7 +30,7 @@ export default async function EditEvent({ params }) {
           <label>Add gallery photos<input type="file" name="photos" accept="image/*" multiple /></label>
         </div>
         {e.image && <div className="thumbs"><img src={e.image} alt="Cover" /></div>}
-        <label className="check"><input type="checkbox" name="published" defaultChecked={e.published} /> Published (visible on the website)</label>
+        {e.id === "swim-program" ? <p>Completed programme: displayed on Programs, not as a bookable event. Upload only approved public gallery photos.</p> : <label className="check"><input type="checkbox" name="published" defaultChecked={e.published} /> Published (visible on the website)</label>}
         <div className="row"><button className="btn">Save event</button></div>
       </form>
       {!isNew && e.gallery?.length > 0 && (
