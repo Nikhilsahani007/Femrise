@@ -2,6 +2,7 @@ export const dynamic = "force-dynamic";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import Reveal from "@/components/Reveal";
+import { Suspense } from "react";
 import { readDb, isUpcoming } from "@/lib/db";
 import { fmtDate } from "@/lib/format";
 export default async function SiteLayout({ children }) {
@@ -18,7 +19,7 @@ export default async function SiteLayout({ children }) {
       <a className="wa" href={`https://wa.me/${site.whatsapp}?text=${encodeURIComponent("Hi FemRise! I'd like to know more about your events.")}`} target="_blank" rel="noopener" aria-label="Chat with FemRise on WhatsApp">
         <svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.6 14.2c-.2.7-1.4 1.3-1.9 1.3-.5.1-1.1.1-1.8-.1a16 16 0 0 1-6.6-5.8c-.5-.8-1-1.9-1-3s.6-1.7.8-2c.2-.2.5-.3.6-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.3.5-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.1 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.1.1.7-.1 1.3z"/></svg>
       </a>
-      <Reveal />
+      <Suspense fallback={null}><Reveal /></Suspense>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ld) }} />
     </>
   );

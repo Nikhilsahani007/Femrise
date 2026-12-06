@@ -8,12 +8,12 @@ export default function EventCard({ e, sport, past }) {
   return (
     <article className="ev reveal">
       <Link href={`/events/${e.slug}`} tabIndex={-1} aria-hidden="true">
-        <Photo className={e.image || e.gallery?.[0] ? "artwork" : ""} src={e.image || e.gallery?.[0]} pose={sport?.pose} alt={e.title} dark={past}>
-          <div className="date"><b>{day(e.date)}</b><small>{mon(e.date)}</small></div>
+        <Photo className={past && e.gallery?.[0] ? "" : e.image || e.gallery?.[0] ? "artwork" : ""} src={past ? e.gallery?.[0] || e.image : e.image || e.gallery?.[0]} pose={sport?.pose} alt={e.title} dark={past}>
+          
         </Photo>
       </Link>
       <div className="b">
-        <span className="label">{sport?.name || "Event"}{past ? " · Past" : ""}</span>
+        <div className="event-card-kicker"><span className="label">{sport?.name || "Event"}</span><span>{past ? "Completed" : `${day(e.date)} ${mon(e.date)}`}</span></div>
         <h3><Link href={`/events/${e.slug}`}>{e.title}</Link></h3>
         <ul className="meta"><li><Cal />{when(e)}</li><li><Pin />{e.venue}</li></ul>
         <div className="foot">

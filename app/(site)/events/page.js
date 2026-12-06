@@ -13,16 +13,17 @@ export default async function Events({ searchParams }) {
   const tabSports = [...new Set(inTab.map((e) => e.sport))].map(sp).filter(Boolean);
   const q = (o) => "?" + new URLSearchParams({ show, sport, ...o }).toString();
   return (
-    <section className="band"><div className="wrap">
-      <span className="label">Hyderabad · Women only</span>
+    <section className="band event-index"><div className="wrap">
+      <span className="label">The FemRise experience / Hyderabad</span>
       <h1 style={{ margin: "14px 0 10px" }}>{past ? <>Every session, <em className="accent">remembered.</em></> : <>What's <em className="accent">on.</em></>}</h1>
       <p className="lede">{past ? "A look back at the sessions, swims and smashes that built the club." : "Coach-led sessions, meetups and programmes. Seats are limited to keep groups small, so book early."}</p>
-      <div className="filters">
-        <nav className="seg" aria-label="Upcoming or past"><Link className={past ? "" : "on"} href="?show=upcoming">Upcoming</Link><Link className={past ? "on" : ""} href="?show=past">Past events</Link></nav>
-        {tabSports.length > 1 && <nav className="chips" aria-label="Filter by sport"><Link className={sport ? "" : "on"} href={q({ sport: "" })}>All</Link>{tabSports.map((s) => <Link key={s.slug} className={sport === s.slug ? "on" : ""} href={q({ sport: s.slug })}>{s.name}</Link>)}</nav>}
+      <div className="filters event-filter">
+        <nav className="seg" aria-label="Upcoming or past"><Link className={past ? "" : "on"} aria-current={!past ? "page" : undefined} href="?show=upcoming">Upcoming</Link><Link className={past ? "on" : ""} aria-current={past ? "page" : undefined} href="?show=past">Past events</Link></nav>
+        {(tabSports.length > 1 || !!sport) && <nav className="chips" aria-label="Filter by sport"><Link className={sport ? "" : "on"} href={q({ sport: "" })}>All</Link>{tabSports.map((s) => <Link key={s.slug} className={sport === s.slug ? "on" : ""} href={q({ sport: s.slug })}>{s.name}</Link>)}</nav>}
       </div>
-      {list.length ? <div className="grid3">{list.map((e) => <EventCard key={e.id} e={e} sport={sp(e.sport)} past={past} />)}</div>
-        : <div className="panel"><h3>{past ? "No past events yet." : "Nothing announced yet."}</h3><p style={{ marginTop: 10 }}>New events are announced on Instagram <a href={`https://www.instagram.com/${db.site.instagram}`}>@{db.site.instagram}</a> and WhatsApp first.</p></div>}
+      <div className="event-result-label"><span>{list.length} {list.length === 1 ? "experience" : "experiences"}</span><span>{past ? "Club archive" : "Upcoming calendar"}</span></div>
+      {list.length ? <div className="grid3 event-grid">{list.map((e) => <EventCard key={e.id} e={e} sport={sp(e.sport)} past={past} />)}</div>
+        : <div className="panel"><h3>{past ? "No past events yet." : "Nothing announced yet."}</h3><p style={{ marginTop: 10 }}>Follow upcoming announcements on Instagram <a href={`https://www.instagram.com/${db.site.instagram}`}>@{db.site.instagram}</a> and WhatsApp first.</p><Link className="link" href={past ? "/events" : "/community#join"}>{past ? "See upcoming events" : "Join the club for updates"}</Link></div>}
     </div></section>
   );
 }

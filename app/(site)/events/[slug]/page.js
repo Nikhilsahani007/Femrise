@@ -27,14 +27,14 @@ export default async function EventPage({ params }) {
     <>
       <section className="hero event-hero" style={{ minHeight: "min(72vh,680px)" }}>
         <div className="copy">
-          <Link href="/events" className="label" style={{ textDecoration: "none" }}>← All events · {sport?.name}</Link>
-          <h1 style={{ fontSize: "clamp(40px,5.4vw,76px)" }}>{e.title}</h1>
+          <Link href={upcoming ? "/events" : "/events?show=past"} className="label" style={{ textDecoration: "none" }}>← All events · {sport?.name}</Link>
+          <span className="event-status">{upcoming ? "Upcoming experience" : "From the archive"}</span><h1 style={{ fontSize: "clamp(40px,5.4vw,76px)" }}>{e.title}</h1><p className="event-quick">{fmtDate(e.date)} · {e.start ? fmtTime(e.start) : "See details"} · {inr(e.price)}</p>
           <p className="lede">{intro}</p>
           {upcoming && <div className="row"><a className="btn" href="#register">{left ? `Save your spot · ${inr(e.price)}` : "Join the waitlist"}</a></div>}
         </div>
         <Photo className={e.image || e.gallery?.[0] ? "artwork" : ""} src={e.image || e.gallery?.[0]} pose={sport?.pose} alt={e.title} dark={!upcoming} priority />
       </section>
-      <section className="band"><div className="wrap grid2">
+      <section className="band event-body"><div className="wrap grid2">
         <div>
           <h2>Event details</h2>
           <div className="tbl" style={{ border: 0, background: "none" }}><table><tbody>
@@ -46,7 +46,7 @@ export default async function EventPage({ params }) {
           </tbody></table></div>
           {e.recap && <><h3 style={{ marginTop: 32 }}>Recap</h3><p className="lede">{e.recap}</p></>}
         </div>
-        <div id="register">
+        <div id="register" className="event-booking">
           {upcoming ? (
             <div className="panel">
               <h3 style={{ marginBottom: 16 }}>{left ? "Register" : "This event is full"}</h3>
@@ -61,7 +61,7 @@ export default async function EventPage({ params }) {
         {incl.length > 0 && <><span className="label">What's included</span><ul className="incl" style={{ margin: "18px 0 40px" }}>{incl.map(([t, d]) => <li key={t}><b>{t}</b>{d && <span>{d}</span>}</li>)}</ul></>}
         {more.length > 0 && <div className="prose"><span className="label">Good to know</span><div style={{ marginTop: 14 }}>{more.map((p, i) => { const [h, ...rest] = p.split("\n"); return /^[^.!?:]{1,40}$/.test(h) && rest.length ? <p key={i}><b>{h}</b>{rest.join("\n")}</p> : <p key={i}>{p}</p>; })}</div></div>}
       </div></section>}
-      {e.gallery?.length > 0 && <section className="band paper" id="photos"><div className="wrap"><h2>Photos</h2><div className="gallery">{e.gallery.map((g) => <Photo key={g} src={g} alt={e.title} />)}</div></div></section>}
+      {e.gallery?.length > 0 && <section className="band paper" id="photos"><div className="wrap"><span className="label">The club archive</span><h2>Moments from <em>the day.</em></h2><div className="gallery editorial-gallery">{e.gallery.map((g,i) => <figure key={g+"-"+i}><img src={g} alt={e.title+" — event photo "+(i+1)} loading="lazy" /></figure>)}</div></div></section>}
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ld) }} />
     </>
   );

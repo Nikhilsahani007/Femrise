@@ -8,10 +8,10 @@ export default function Community() {
   return (
     <>
       <section className="band"><div className="wrap grid2" style={{ alignItems: "end" }}>
-        <div><span className="label">Community</span><h1 style={{ marginTop: 14 }}>Find your team.</h1></div>
-        <p className="lede">FemRise is a community first. Join to hear about events first, meet women who want to play, and help shape what we do next.</p>
+        <div><span className="label">Community</span><h1 style={{ marginTop: 14 }}>Find your <em className="accent">people.</em></h1></div>
+        <div><p className="lede">FemRise is a community first. Join to hear about events, meet women who want to play, and help shape what we do next.</p><a className="btn" href="#join">Join the club</a></div>
       </div></section>
-      <section className="band paper"><div className="wrap"><h2 style={{ marginBottom: 30 }}>Why join FemRise?</h2><div className="grid4">{benefits.map(([t, d]) => <div key={t} className="reveal"><h3>{t}</h3><p style={{ marginTop: 10 }}>{d}</p></div>)}</div></div></section>
+      <section className="band paper"><div className="wrap"><span className="label">The community</span><h2 style={{ marginBottom: 30 }}>Why join FemRise?</h2><div className="grid4 editorial-benefits">{benefits.map(([t, d],i) => <div key={t} className="reveal"><span className="label">0{i+1}</span><h3>{t}</h3><p style={{ marginTop: 10 }}>{d}</p></div>)}</div></div></section>
       <section className="band redband"><div className="wrap">
         <h2>How membership works</h2>
         <div className="steps" style={{ marginTop: 30 }}>
@@ -29,8 +29,8 @@ export default function Community() {
         <h2>Questions</h2>
         <div>{faqs.map(([q, a]) => <details key={q} style={{ borderBottom: "1px solid var(--rule)", padding: "16px 0" }}><summary style={{ cursor: "pointer", fontFamily: "var(--serif)", fontSize: 22 }}>{q}</summary><p style={{ marginTop: 10 }}>{a}</p></details>)}</div>
       </div></section>
-      <section className="band" id="join"><div className="wrap grid2">
-        <div><h2>Join the Club</h2><p className="lede">New to sport or coming on your own? You’re welcome here. Share your details to join the FemRise community and hear about upcoming experiences.</p><p>Prefer to see an event first? <Link href="/events">Browse upcoming events</Link>.</p></div>
+      <section className="band paper community-join" id="join"><div className="wrap grid2">
+        <div><span className="label">Your first step</span><h2>Join the <em className="accent">Club.</em></h2><p className="lede">New to sport or coming on your own? You’re welcome here. Share your details to join the FemRise community and hear about upcoming experiences.</p><p>Prefer to see an event first? <Link href="/events">Browse upcoming events</Link>.</p></div>
         <div className="panel"><MembershipForm /></div>
       </div></section>
     </>
