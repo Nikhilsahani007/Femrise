@@ -276,3 +276,42 @@ a:hover .photo.artwork>img{transform:none}
   .hero.event-hero .artwork{min-height:0;order:-1;padding:20px}
   .hero.event-hero .artwork>img{max-height:70svh}
 }
+
+/* FemRise V2 — scoped editorial homepage and shared public navigation */
+.site-head .wrap{max-width:1440px;padding-inline:clamp(16px,3vw,48px)}
+.site-head .nav{gap:clamp(12px,1.4vw,24px);letter-spacing:.09em}
+.site-head .nav-r{gap:clamp(12px,1.6vw,24px)}
+.site-head .logo img{height:60px}
+.home-editorial{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.12fr);min-height:clamp(520px,76svh,820px);border-bottom:1px solid var(--rule)}
+.home-editorial-copy{display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:24px;padding:clamp(32px,6vw,100px);position:relative}
+.home-editorial h1{font-size:clamp(46px,6.2vw,104px);line-height:.99;letter-spacing:-.045em;max-width:12ch}
+.home-editorial h1 em{color:var(--red);display:block}
+.home-editorial-copy .lede{max-width:39ch;margin:0}
+.home-index{display:flex;justify-content:space-between;gap:16px;width:100%;padding-top:20px;border-top:1px solid var(--rule);margin-top:20px;font:600 10px/1.5 var(--wide);letter-spacing:.09em;text-transform:uppercase;color:var(--mute)}
+.home-editorial-media{position:relative;min-height:440px;background:var(--paper);overflow:hidden}
+.home-editorial-media>.photo{position:absolute;inset:0}
+.home-editorial-media>.photo>img{object-position:center}
+.home-image-caption{position:absolute;inset:auto 0 0;display:flex;justify-content:space-between;gap:16px;padding:22px 26px;color:var(--bg);background:linear-gradient(transparent,rgba(11,11,11,.82));font:600 10px/1.5 var(--wide);letter-spacing:.12em;text-transform:uppercase}
+.home-values{display:flex;justify-content:center;flex-wrap:wrap;gap:12px 38px;padding:18px 24px;background:var(--red);color:var(--bg);font:600 11px/1.5 var(--wide);letter-spacing:.12em;text-transform:uppercase}
+.home-program{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1fr);border:1px solid var(--rule);background:var(--bg)}
+.home-program>.photo{min-height:280px}
+.home-program>div:last-child{padding:clamp(20px,3vw,36px);display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:12px}
+.home-program p{color:var(--mute);margin:0}
+.home-gallery{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.home-gallery .photo{aspect-ratio:3/4}
+.home-gallery>a:nth-child(even){padding-top:32px}
+.home-collab{display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap}
+.home-collab h3{margin-top:8px}
+.feature .photo.artwork>img{object-position:center}
+.site-head a:focus-visible,.home-editorial a:focus-visible{outline:2px solid var(--red);outline-offset:5px}
+@media(max-width:1180px){
+.site-head .menu-btn{display:block}
+.site-head .nav-r{display:none}
+.site-head .nav-l .nav{display:none;position:absolute;top:100%;left:0;right:0;background:var(--bg);flex-direction:column;gap:0;padding:8px 24px 20px;border-bottom:1px solid var(--rule);max-height:75svh;overflow:auto}
+.site-head .nav-l .nav.open{display:flex}
+.site-head .nav .m-only{display:block}
+.site-head .nav li a{display:block;padding:14px 0;font:500 24px var(--serif);letter-spacing:0;text-transform:none;border-bottom:1px solid var(--rule)}
+}
+@media(max-width:960px){.home-editorial{grid-template-columns:1fr;min-height:0}.home-editorial-copy{padding:44px max(5vw,20px)}.home-editorial h1{max-width:14ch}.home-editorial-media{min-height:0;aspect-ratio:4/3}.home-gallery{grid-template-columns:repeat(2,minmax(0,1fr))}.home-program{grid-template-columns:1fr}.home-program>.photo{min-height:0;aspect-ratio:4/3}.site-head .logo img{height:48px}}
+@media(max-width:640px){.home-editorial h1{font-size:clamp(42px,11vw,64px)}.home-editorial-media{aspect-ratio:4/5}.home-index{flex-wrap:wrap}.home-values{font-size:10px;gap:8px 20px}.home-gallery>a:nth-child(even){padding-top:12px}.home-image-caption{padding:18px}}
+@media(prefers-reduced-motion:reduce){.js .reveal{opacity:1;transform:none;transition:none}.photo>img,.photo>svg{transition:none}a:hover .photo>img,a:hover .photo>svg{transform:none}}

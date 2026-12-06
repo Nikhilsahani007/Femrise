@@ -1,0 +1,3 @@
+# FemRise V2 — phase one
+
+Base: production commit ec7906c. Public presentation only. Editorial split hero preserves admin-managed headline, text and photography; falls back to existing published event photos. No fabricated event media. Upcoming event feature precedes story; journal prioritises genuine approved gallery photos. Programme and gallery highlights use existing records. Intrusive homepage popup removed in favour of inline discovery; collaboration form remains on its dedicated route. Navigation includes a mobile join link and Escape dismissal. Poster containment retained. No database, payment, registration or admin changes. Build, accessibility, mobile and preview checks pending; use isolated preview credentials. Do not merge until visual review.
