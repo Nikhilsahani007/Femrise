@@ -23,45 +23,62 @@ export default async function EventPage({ params }) {
   // Inclusion lines may be "Title – explanation".
   const incl = (e.inclusions || []).map((s) => s.split(/\s[–-]\s/));
   const ld = { "@context": "https://schema.org", "@type": "SportsEvent", name: e.title, startDate: e.start ? `${e.date}T${e.start}:00+05:30` : e.date, ...(e.end && { endDate: `${e.date}T${e.end}:00+05:30` }), location: { "@type": "Place", name: e.venue, address: "Hyderabad, India" }, organizer: { "@type": "Organization", name: "FemRise Club" }, ...(upcoming && { offers: { "@type": "Offer", price: e.price, priceCurrency: "INR", availability: left ? "https://schema.org/InStock" : "https://schema.org/SoldOut" } }) };
+  const photos = [...new Set((e.gallery || []).filter(Boolean))];
+  const cover = upcoming ? e.image || photos[0] : photos[0] || e.image;
+  const gallery = photos.filter(src => src !== cover);
+  const date = fmtDate(e.date, { weekday: "short", day: "numeric", month: "long", year: "numeric" });
+  const lead = upcoming ? intro : e.recap || intro;
+
   return (
     <>
-      <section className="hero event-hero" style={{ minHeight: "min(72vh,680px)" }}>
-        <div className="copy">
-          <Link href={upcoming ? "/events" : "/events?show=past"} className="label" style={{ textDecoration: "none" }}>← All events · {sport?.name}</Link>
-          <span className="event-status">{upcoming ? "Upcoming experience" : "From the archive"}</span><h1 style={{ fontSize: "clamp(40px,5.4vw,76px)" }}>{e.title}</h1><p className="event-quick">{fmtDate(e.date)} · {e.start ? fmtTime(e.start) : "See details"} · {inr(e.price)}</p>
-          <p className="lede">{intro}</p>
-          {upcoming && <div className="row"><a className="btn" href="#register">{left ? `Save your spot · ${inr(e.price)}` : "Join the waitlist"}</a></div>}
+      <section className="band session-intro">
+        <div className="wrap session-spread">
+          <div className="session-copy">
+            <Link className="link" href={upcoming ? "/events" : "/events?show=past"}>← {upcoming ? "Upcoming events" : "Past events"}</Link>
+            <p className="label">{sport?.name} · {date}</p>
+            <h1>{e.title}</h1>
+            <p className="lede">{lead}</p>
+            <p className="session-venue">{e.venue}{e.start && <> · {fmtTime(e.start)}{e.end && ` – ${fmtTime(e.end)}`}</>}</p>
+            {upcoming && <div className="row"><a className="btn" href="#register">{left ? `Register · ${inr(e.price)}` : "Join the waitlist"}</a></div>}
+          </div>
+          <figure className="session-cover" id={cover && photos.includes(cover) ? "first-photo" : undefined}>
+            <Photo src={cover} className={cover && cover === e.image ? "artwork" : ""} pose={sport?.pose} sport={e.sport} alt={cover === e.image && e.image ? `${e.title} event poster` : e.title} priority />
+          </figure>
         </div>
-        <Photo className={e.image || e.gallery?.[0] ? "artwork" : ""} src={e.image || e.gallery?.[0]} sport={e.sport} pose={sport?.pose} alt={e.title} dark={!upcoming} priority />
       </section>
-      <section className="band event-body"><div className="wrap grid2">
-        <div>
-          <h2>Event details</h2>
-          <div className="tbl" style={{ border: 0, background: "none" }}><table><tbody>
-            <tr><th>Date</th><td>{fmtDate(e.date, { weekday: "long", day: "numeric", month: "long", year: "numeric" })}</td></tr>
-            {e.start && <tr><th>Time</th><td>{fmtTime(e.start)}{e.end ? ` – ${fmtTime(e.end)}` : " onwards"}</td></tr>}
-            <tr><th>Venue</th><td>{e.venue}<br /><a href={e.venueLink || `https://www.google.com/maps/search/${encodeURIComponent(e.venue + " Hyderabad")}`} target="_blank" rel="noopener">Open in Maps</a></td></tr>
-            <tr><th>Price</th><td>{inr(e.price)} {e.priceNote || "per person"}</td></tr>
-            {upcoming && <tr><th>Seats</th><td>{left ? `${left} spots available` : "Fully booked"}</td></tr>}
-          </tbody></table></div>
-          {e.recap && <><h3 style={{ marginTop: 32 }}>Recap</h3><p className="lede">{e.recap}</p></>}
+      {photos.length > 0 && <section className="band session-album" id="photos"><div className="wrap">
+        <h2>Session photos</h2>
+        {gallery.length > 0 ? <div className="session-photos">{gallery.map((src, i) =>
+          <a key={src} href={src} aria-label={`Open full photo from ${e.title}, ${i + 1}`}><img src={src} alt={`${e.title} session photograph`} loading="lazy" /></a>
+        )}</div> : <a className="link" href={photos[0]}>Open the session photo in full size</a>}
+      </div></section>}
+      <section className="band session-body"><div className="wrap session-columns">
+        <div className="session-notes">
+          <h2>{upcoming ? "Plan your visit" : "About the session"}</h2>
+          {!upcoming && e.recap && intro && intro !== e.recap && <p>{intro}</p>}
+          <dl className="session-facts">
+            <div><dt>Venue</dt><dd>{e.venue} <a href={e.venueLink || `https://www.google.com/maps/search/${encodeURIComponent(e.venue + " Hyderabad")}`} target="_blank" rel="noopener">Map ↗</a></dd></div>
+            <div><dt>Fee</dt><dd>{inr(e.price)} {e.priceNote || "per person"}</dd></div>
+            {upcoming && <div><dt>Availability</dt><dd>{left ? `${left} spots available` : "Fully booked"}</dd></div>}
+          </dl>
+          {incl.length > 0 && <><h3>{upcoming ? "What’s included" : "Session highlights"}</h3><ul className="incl">{incl.map(([t, ...d]) => <li key={t}><b>{t}</b>{d.length > 0 && <span>{d.join(" – ")}</span>}</li>)}</ul></>}
+          {more.map((paragraph, i) => {
+            const [heading, ...lines] = paragraph.split("\n");
+            return lines.length && heading.length < 45
+              ? <div key={i}><h3>{heading}</h3><p>{lines.join("\n")}</p></div>
+              : <p key={i}>{paragraph}</p>;
+          })}
         </div>
-        <div id="register" className="event-booking">
-          {upcoming ? (
-            <div className="panel">
-              <h3 style={{ marginBottom: 16 }}>{left ? "Register" : "This event is full"}</h3>
+        {upcoming ? <aside className="panel event-booking" id="register">
+          <h2>{left ? "Register" : "This event is full"}</h2>
               {e.registrationLink ? <a className="btn" href={e.registrationLink} target="_blank" rel="noopener">Register on partner site</a>
                 : left ? <RegisterForm eventId={e.id} price={e.price} title={e.title} />
                 : <p>Visit <Link href="/contact">our contact page</Link> to join the waitlist.</p>}
-            </div>
-          ) : <div className="panel"><h3>This event has finished</h3><p style={{ marginTop: 10 }}>See what's coming up next.</p><Link className="btn" href="/events">Upcoming events</Link></div>}
-        </div>
+        </aside> : <aside className="session-next">
+          {e.image && cover !== e.image && <a href={e.image}><img src={e.image} alt={`Original ${e.title} poster`} loading="lazy" /></a>}
+          <Link className="link" href="/events">Explore upcoming events →</Link>
+        </aside>}
       </div></section>
-      {(more.length > 0 || incl.length > 0) && <section className="band paper" style={{ paddingTop: "clamp(40px,5vw,72px)" }}><div className="wrap">
-        {incl.length > 0 && <><span className="label">What's included</span><ul className="incl" style={{ margin: "18px 0 40px" }}>{incl.map(([t, d]) => <li key={t}><b>{t}</b>{d && <span>{d}</span>}</li>)}</ul></>}
-        {more.length > 0 && <div className="prose"><span className="label">Good to know</span><div style={{ marginTop: 14 }}>{more.map((p, i) => { const [h, ...rest] = p.split("\n"); return /^[^.!?:]{1,40}$/.test(h) && rest.length ? <p key={i}><b>{h}</b>{rest.join("\n")}</p> : <p key={i}>{p}</p>; })}</div></div>}
-      </div></section>}
-      {e.gallery?.length > 0 && <section className="band paper" id="photos"><div className="wrap"><span className="label">The club archive</span><h2>Moments from <em>the day.</em></h2><div className="gallery editorial-gallery">{e.gallery.map((g,i) => <figure key={g+"-"+i}><img src={g} alt={e.title+" — event photo "+(i+1)} loading="lazy" /></figure>)}</div></div></section>}
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ld) }} />
     </>
   );

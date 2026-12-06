@@ -449,3 +449,45 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var
 }
 /* open phone menu covers everything below it (no page showing through) */
 @media(max-width:1023px){.site-head .nav-l .nav.open{max-height:none;overflow-y:auto;overscroll-behavior:contain;box-shadow:0 0 0 100vmax var(--bg);clip-path:inset(0 -100vmax -100vmax -100vmax)}}
+
+/* Event listings and session stories */
+.upcoming-list,.archive-list{display:grid;gap:clamp(20px,3vw,40px)}
+.archive-list{grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr))}
+.event-grid .ev .b{padding:clamp(18px,2.5vw,38px);gap:12px}
+.event-grid .ev h3{font-size:clamp(26px,3vw,40px)}
+.event-grid .ev .photo{aspect-ratio:3/2}
+.event-grid .ev .photo>img{object-position:center}
+.card-summary{font-size:16px;color:var(--mute);line-height:1.55;margin:0}
+.event-grid .artwork{background:var(--paper)}
+.upcoming-list .ev{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.upcoming-list .ev .photo{height:100%;min-height:310px}
+.upcoming-list .ev .b{justify-content:center}
+.upcoming-list .ev .foot{margin-top:8px}
+.session-intro{padding-block:clamp(30px,4vw,62px);border-bottom:1px solid var(--rule)}
+.session-spread,.session-columns{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);align-items:center;gap:clamp(24px,6vw,88px)}
+.session-copy{display:grid;justify-items:start;gap:18px}
+.session-copy h1{font-size:clamp(44px,6vw,90px);line-height:.98}
+.session-copy p{margin:0}
+.session-venue{font-weight:600}
+.session-cover{margin:0}
+.session-cover .photo{aspect-ratio:4/3}
+.session-cover .artwork{aspect-ratio:auto}
+.session-cover .artwork>img{position:static;display:block;width:100%;height:auto;max-height:550px;object-fit:contain}
+.session-album{background:var(--paper);scroll-margin-top:80px}
+.session-photos{columns:2;column-gap:clamp(14px,2vw,32px)}
+.session-photos a{display:block;break-inside:avoid;margin-bottom:20px}
+.session-photos img{width:100%;height:auto}
+.session-columns{align-items:start}
+.session-facts{margin:20px 0 34px}
+.session-facts div{display:grid;grid-template-columns:6em 1fr;padding:12px 0;border-bottom:1px solid var(--rule)}
+.session-facts dt{color:var(--mute)}
+.session-facts dd{margin:0}
+.session-notes h3{margin:28px 0 10px}
+.session-notes p{white-space:pre-line}
+.session-next img{max-height:390px;object-fit:contain;margin-bottom:18px}
+@media(max-width:760px){
+  .upcoming-list .ev,.session-spread,.session-columns{grid-template-columns:1fr}
+  .upcoming-list .ev .photo{height:auto;min-height:0;aspect-ratio:3/2}
+  .session-cover .artwork>img{max-height:380px}
+  .session-photos{columns:1}
+}
