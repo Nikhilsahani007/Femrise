@@ -52,7 +52,7 @@ export default async function EventPage({ params }) {
               <h3 style={{ marginBottom: 16 }}>{left ? "Register" : "This event is full"}</h3>
               {e.registrationLink ? <a className="btn" href={e.registrationLink} target="_blank" rel="noopener">Register on partner site</a>
                 : left ? <RegisterForm eventId={e.id} price={e.price} title={e.title} />
-                : <p>Message us on <a href={`https://wa.me/${db.site.whatsapp}?text=${encodeURIComponent("Waitlist: " + e.title)}`}>WhatsApp</a> to join the waitlist.</p>}
+                : <p>Visit <Link href="/contact">our contact page</Link> to join the waitlist.</p>}
             </div>
           ) : <div className="panel"><h3>This event has finished</h3><p style={{ marginTop: 10 }}>See what's coming up next.</p><Link className="btn" href="/events">Upcoming events</Link></div>}
         </div>

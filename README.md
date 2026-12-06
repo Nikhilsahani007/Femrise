@@ -31,7 +31,7 @@ npm run dev                     # http://localhost:3000
 
 | Feature | Without keys (demo) | With keys |
 |---|---|---|
-| Payments | Registration confirms instantly; no money taken | `RAZORPAY_KEY_ID` / `RAZORPAY_KEY_SECRET` opens Razorpay Checkout (UPI, cards, net banking) |
+| Payments | Paid registration requires gateway configuration. Free events can confirm immediately | `RAZORPAY_KEY_ID` / `RAZORPAY_KEY_SECRET` opens Razorpay Checkout (UPI, cards, net banking) |
 | Email | Logged to the server console | `RESEND_API_KEY` sends real emails |
 | Analytics | Off | `NEXT_PUBLIC_GA_ID` |
 

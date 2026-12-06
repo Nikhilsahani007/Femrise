@@ -1,3 +1,4 @@
+import { publicContact } from "@/lib/contact";
 import Link from "next/link";
 import Photo from "@/components/Photo";
 import { readDb, isUpcoming } from "@/lib/db";
@@ -25,6 +26,7 @@ const Story = ({ e, sport, lead }) => (
 export default async function Home() {
   const db = await readDb();
   const { site, sports } = db;
+  const { whatsapp } = publicContact(site);
   const events = db.events.filter((e) => e.published).sort((a, b) => a.date.localeCompare(b.date));
   const next = events.find(isUpcoming);
   const past = events.filter((e) => !isUpcoming(e)).reverse();
@@ -36,7 +38,7 @@ export default async function Home() {
       <section className="home-editorial">
         <div className="home-editorial-copy">
           <span className="label">Hyderabad / A women’s sports club</span>
-          <h1 data-motion-title><Title text={site.heroTitle || "Driven by sport. United by women."} /></h1>
+          <h1 data-motion-title><Title text={!site.heroTitle || /^Driven by sports?\. United by women\.?$/i.test(site.heroTitle.trim()) ? "Driven by Sport. United by Women." : site.heroTitle} /></h1>
           <p className="lede">{site.heroText}</p>
           <div className="row"><Link className="btn" href="/events">Explore experiences <span aria-hidden="true">↗</span></Link><Link className="link" href="/community#join">Join the club</Link></div>
           <div className="home-index"><span>01 / The club</span><span>Sport • Community • Confidence</span></div>
@@ -94,7 +96,7 @@ export default async function Home() {
 
       {db.programs?.length > 0 && <section className="band paper"><div className="wrap"><div className="head"><div><span className="label">Beyond the meetup</span><h2>Train with <em>purpose.</em></h2></div><Link className="link" href="/programs">All programmes</Link></div><div className="grid2">{db.programs.map((program,i)=> <article key={program.title} className="home-program"><Photo className={program.image || (i===0 && db.events.find(e=>e.id==="swim-program")?.image) ? "artwork" : ""} src={program.image || (i===0 ? db.events.find(e=>e.id==="swim-program")?.image : undefined)} pose={i===0?"swim":"kick"} alt={program.title} /><div><span className="label">{program.status}</span><h3>{program.title}</h3><p>{program.text}</p><Link className="link" href="/programs">Explore programme</Link></div></article>)}</div></div></section>}
       {past.some(e=>e.gallery?.length) && <section className="band"><div className="wrap"><div className="head"><div><span className="label">Through our lens</span><h2>A club in <em>motion.</em></h2></div><Link className="link" href="/gallery">View gallery</Link></div><div className="home-gallery">{past.flatMap(e=>(e.gallery||[]).map((src,i)=>({src,e,i}))).slice(0,4).map(({src,e,i})=><Link key={e.id+"-"+i} href={`/gallery?e=${e.slug}`}><Photo src={src} alt={e.title}/></Link>)}</div></div></section>}
-      <section className="band tight paper"><div className="wrap home-collab"><div><span className="label">Build with us</span><h3>Good things happen together.</h3></div><Link className="link" href="/collaborate">Partner with FemRise</Link></div></section>
+      <section className="band tight paper"><div className="wrap home-collab"><div><span className="label">Build with us</span><h3>Create with FemRise.</h3></div><Link className="link" href="/collaborate">For influencers and creators</Link></div></section>
 
       <section className="closing" id="join">
         <Photo pose="racket" dark alt="" />
@@ -102,7 +104,7 @@ export default async function Home() {
           <span className="label">Play with us</span>
           <h2>Your team is <em>waiting.</em></h2>
           <p className="lede">Join the FemRise community for first access to events, programmes and members-only meetups.</p>
-          <div className="row" style={{ justifyContent: "center" }}><Link className="btn light" href="/community#join">Join FemRise</Link><a className="btn line" href={`https://wa.me/${site.whatsapp}`} target="_blank" rel="noopener">Ask on WhatsApp</a></div>
+          <div className="row" style={{ justifyContent: "center" }}><Link className="btn light" href="/community#join">Join FemRise</Link>{whatsapp && <a className="btn line" href={`https://wa.me/${whatsapp}`} target="_blank" rel="noopener">Ask on WhatsApp</a>}</div>
         </div>
       </section>
     </>

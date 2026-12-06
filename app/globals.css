@@ -1,4 +1,4 @@
-:root{--bg:#FFFDF4;--ink:#0B0B0B;--red:#7D1111;--red2:#5E0C0C;--mute:#5b534c;--rule:#e4ded0;--paper:#F6F1E3;--serif:"Bodoni Moda",Didot,Georgia,serif;--sans:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;--wide:Archivo,"Arial Black",system-ui,sans-serif;color-scheme:only light}
+:root{--bg:#FFFDF4;--ink:#000000;--red:#7D1111;--red2:#5E0C0C;--mute:#5b534c;--rule:#e4ded0;--paper:#F6F1E3;--serif:"Bodoni Moda",Didot,Georgia,serif;--sans:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;--wide:Archivo,"Arial Black",system-ui,sans-serif;color-scheme:only light}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 var(--sans);overflow-x:clip;-webkit-font-smoothing:antialiased}

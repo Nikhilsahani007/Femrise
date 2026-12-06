@@ -9,7 +9,10 @@ export default async function Events({ searchParams }) {
   const db = await readDb();
   const sp = (s) => db.sports.find((x) => x.slug === s);
   const inTab = db.events.filter((e) => e.published && (past ? !isUpcoming(e) : isUpcoming(e)));
+  const completedSwim = db.programs?.find(p => p.status === "Past" && /swim/i.test(p.title));
+  const showProgramme = past && completedSwim && !inTab.some(e => e.id === "swim-program") && (!sport || sport === "swimming");
   const list = inTab.filter((e) => !sport || e.sport === sport).sort((a, b) => (past ? b.date.localeCompare(a.date) : a.date.localeCompare(b.date)));
+  const count = list.length + Number(Boolean(showProgramme));
   const tabSports = [...new Set(inTab.map((e) => e.sport))].map(sp).filter(Boolean);
   const q = (o) => "?" + new URLSearchParams({ show, sport, ...o }).toString();
   return (
@@ -21,8 +24,14 @@ export default async function Events({ searchParams }) {
         <nav className="seg" aria-label="Upcoming or past"><Link className={past ? "" : "on"} aria-current={!past ? "page" : undefined} href="?show=upcoming">Upcoming</Link><Link className={past ? "on" : ""} aria-current={past ? "page" : undefined} href="?show=past">Past events</Link></nav>
         {(tabSports.length > 1 || !!sport) && <nav className="chips" aria-label="Filter by sport"><Link className={sport ? "" : "on"} href={q({ sport: "" })}>All</Link>{tabSports.map((s) => <Link key={s.slug} className={sport === s.slug ? "on" : ""} href={q({ sport: s.slug })}>{s.name}</Link>)}</nav>}
       </div>
-      <div className="event-result-label"><span>{list.length} {list.length === 1 ? "experience" : "experiences"}</span><span>{past ? "Club archive" : "Upcoming calendar"}</span></div>
-      {list.length ? <div className="grid3 event-grid">{list.map((e) => <EventCard key={e.id} e={e} sport={sp(e.sport)} past={past} />)}</div>
+      <div className="event-result-label"><span>{count} {count === 1 ? "experience" : "experiences"}</span><span>{past ? "Club archive" : "Upcoming calendar"}</span></div>
+      {count ? <div className="grid3 event-grid">{list.map((e) => <EventCard key={e.id} e={e} sport={sp(e.sport)} past={past} />)}
+        {showProgramme && <article className="ev"><div className="b">
+          <span className="label">Completed programme</span>
+          <h3><Link href="/programs#swimming">{completedSwim.title}</Link></h3>
+          <p>{completedSwim.text}</p>
+          <Link className="link" href="/programs#swimming">Explore the programme</Link>
+        </div></article>}</div>
         : <div className="panel"><h3>{past ? "No past events yet." : "Nothing announced yet."}</h3><p style={{ marginTop: 10 }}>Follow upcoming announcements on Instagram <a href={`https://www.instagram.com/${db.site.instagram}`}>@{db.site.instagram}</a> and WhatsApp first.</p><Link className="link" href={past ? "/events" : "/community#join"}>{past ? "See upcoming events" : "Join the club for updates"}</Link></div>}
     </div></section>
   );
