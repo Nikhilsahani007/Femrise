@@ -1,4 +1,4 @@
 export default function robots() {
-  const base = process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000";
+  const base = process.env.NEXT_PUBLIC_SITE_URL || "https://femrise-club.vercel.app";
   return { rules: [{ userAgent: "*", allow: "/", disallow: ["/admin"] }], sitemap: `${base}/sitemap.xml` };
 }

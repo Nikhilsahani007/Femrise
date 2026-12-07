@@ -15,7 +15,13 @@ export default function Header({ notice }) {
   useEffect(() => {
     const nav = navRef.current;
     if (!open || !nav) return;
-    const fit = () => { nav.style.maxHeight = `${Math.max(240, window.innerHeight - nav.getBoundingClientRect().top)}px`; };
+    const fit = () => {
+      if (window.matchMedia("(min-width: 1024px)").matches) {
+        setOpen(false);
+        return;
+      }
+      nav.style.maxHeight = `${Math.max(0, window.innerHeight - nav.getBoundingClientRect().top)}px`;
+    };
     fit();
     const prev = document.body.style.overflow;
     document.body.style.overflow = "hidden";
@@ -24,7 +30,7 @@ export default function Header({ notice }) {
   }, [open]);
   useEffect(() => { if (!open) return; const close = e => { if (e.key === "Escape") setOpen(false); }; window.addEventListener("keydown", close); return () => window.removeEventListener("keydown", close); }, [open]);
   // Right-hand links also appear in the mobile menu (hidden on desktop via .m-only).
-  const item = ([h, l], cls) => <li key={h} className={cls}><Link href={h} aria-current={path.startsWith(h) ? "page" : undefined}>{l}</Link></li>;
+  const item = ([h, l], cls) => <li key={h} className={cls}><Link href={h} onClick={() => setOpen(false)} aria-current={path.startsWith(h) ? "page" : undefined}>{l}</Link></li>;
   return (
     <>
       {notice && <Link href={notice.href} className="notice">{notice.text} <span aria-hidden="true">→</span></Link>}

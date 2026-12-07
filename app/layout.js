@@ -1,5 +1,5 @@
 import "./globals.css";
-const url = process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000";
+const url = process.env.NEXT_PUBLIC_SITE_URL || "https://femrise-club.vercel.app";
 export const metadata = {
   metadataBase: new URL(url),
   title: { default: "FemRise Club · Women's Sports Club in Hyderabad", template: "%s · FemRise Club" },

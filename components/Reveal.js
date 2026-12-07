@@ -28,9 +28,13 @@ export default function Reveal(){
    const media=main.querySelector(".campaign-media > .photo > img");
    if(media)gsap.fromTo(media,{scale:1.08,yPercent:-2},{scale:1.08,yPercent:2,ease:"none",scrollTrigger:{trigger:media.closest(".campaign-hero"),start:"top top",end:"bottom top",scrub:.6}});
   },main);
-  const refresh=()=>ScrollTrigger.refresh();
+  let frame = 0;
+  const refresh = () => {
+    if (frame) return;
+    frame = requestAnimationFrame(() => { frame = 0; ScrollTrigger.refresh(); });
+  };
   main.addEventListener("load",refresh,true);
-  return()=>{main.removeEventListener("load",refresh,true);mm.revert();};
+  return()=>{main.removeEventListener("load",refresh,true);cancelAnimationFrame(frame);mm.revert();};
  },[path,search]);
  return null;
 }
