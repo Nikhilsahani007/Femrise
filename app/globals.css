@@ -230,11 +230,11 @@ form.f{display:grid;gap:16px}
 
 /* admin */
 .admin{display:grid;grid-template-columns:230px minmax(0,1fr);min-height:100vh;background:#faf8f2}
-.admin aside{background:var(--ink);color:#ddd;padding:24px 18px;display:flex;flex-direction:column;gap:4px}
-.admin aside img{height:54px;width:auto;filter:brightness(0) invert(.96);margin-bottom:22px}
-.admin aside a,.admin aside button{color:#ddd;text-decoration:none;padding:10px 12px;border-radius:4px;font:14px var(--sans);background:none;border:0;text-align:left;cursor:pointer}
-.admin aside a:hover,.admin aside button:hover{background:#222;color:#fff}
-.admin main{padding:clamp(20px,3vw,40px)}
+.admin > aside{background:var(--ink);color:#ddd;padding:24px 18px;display:flex;flex-direction:column;gap:4px}
+.admin > aside img{height:54px;width:auto;filter:brightness(0) invert(.96);margin-bottom:22px}
+.admin > aside a,.admin > aside button{color:#ddd;text-decoration:none;padding:10px 12px;border-radius:4px;font:14px var(--sans);background:none;border:0;text-align:left;cursor:pointer}
+.admin > aside a:hover,.admin > aside button:hover{background:#222;color:#fff}
+.admin main{min-width:0;padding:clamp(20px,3vw,40px)}
 .admin h1{font-size:36px;margin-bottom:24px}
 .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px;margin-bottom:32px}
 .stats div{background:#fff;border:1px solid var(--rule);padding:18px}
@@ -248,7 +248,7 @@ form.f{display:grid;gap:16px}
 .st.confirmed,.st.published{background:#e3f0dc;color:#1f4d1a}.st.pending{background:#fff1cc;color:#6b4e00}.st.cancelled,.st.failed,.st.draft{background:#f6dcd8;color:#7D1111}
 .thumbs{display:flex;flex-wrap:wrap;gap:8px}.thumbs img{width:90px;height:90px;object-fit:cover}
 .linkbtn{background:none;border:0;color:var(--red);cursor:pointer;font:inherit;padding:0;text-decoration:underline}
-@media(max-width:800px){.admin{grid-template-columns:1fr}.admin aside{flex-direction:row;flex-wrap:wrap;padding:12px}.admin aside img{display:none}}
+@media(max-width:800px){.admin{grid-template-columns:minmax(0,1fr)}.admin > aside{flex-direction:row;flex-wrap:wrap;padding:12px}.admin > aside img{display:none}}
 
 /* event promo popup */
 .promo{padding:0;border:0;max-width:min(860px,calc(100vw - 32px));width:100%;background:var(--bg);color:var(--ink);display:none;grid-template-columns:minmax(0,1fr) minmax(0,1fr);overflow:auto;max-height:calc(100svh - 32px)}

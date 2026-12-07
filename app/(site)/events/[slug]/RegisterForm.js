@@ -14,7 +14,7 @@ function loadRazorpay() {
   });
 }
 
-export default function RegisterForm({ eventId, price, title }) {
+export default function RegisterForm({ eventId, price, title, full }) {
   const [state, action, pending] = useActionState(registerForEvent, null);
   const [paid, setPaid] = useState(null);
 
@@ -40,6 +40,8 @@ export default function RegisterForm({ eventId, price, title }) {
         <p style={{ margin: "12px 0 0" }}><Link href="/events">Browse more events</Link></p>
       </div>
     );
+
+  if (full) return <p>This event is full. Visit <Link href="/contact">our contact page</Link> to join the waitlist.</p>;
 
   const err = state?.error || paid?.error;
   return (

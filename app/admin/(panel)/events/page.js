@@ -11,8 +11,8 @@ export default async function AdminEvents() {
         {list.map((e) => <tr key={e.id}>
           <td><b>{e.title}</b><br /><small>{isUpcoming(e) ? "Upcoming" : "Past"} · {e.gallery?.length || 0} photos</small></td>
           <td className="n">{fmtDate(e.date)}</td><td>{e.venue}</td><td className="n">{inr(e.price)}</td><td className="n">{seatsTaken(db, e.id)}/{e.capacity}</td>
-          <td><span className={`st ${e.published ? "published" : "draft"}`}>{e.published ? "Live" : "Draft"}</span></td>
-          <td className="n"><Link href={`/admin/events/${e.id}`}>Edit</Link> · <a href={`/events/${e.slug}`} target="_blank">View</a></td>
+          <td><span className={`st ${e.published ? "published" : "draft"}`}>{e.archived ? "Archived" : e.id === "swim-program" ? "Program" : e.published ? "Live" : "Draft"}</span></td>
+          <td className="n"><Link href={`/admin/events/${e.id}`}>Edit</Link> · {e.id === "swim-program" ? <Link href="/programs">View program</Link> : e.published ? <Link href={`/events/${e.slug}`}>View</Link> : <Link href={`/admin/events/${e.id}/preview`}>Preview</Link>}</td>
         </tr>)}
       </tbody></table></div>
     </>

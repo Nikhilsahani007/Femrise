@@ -4,14 +4,14 @@ import { inr, fmtDate } from "@/lib/format";
 export default async function Overview() {
   const db = await readDb();
   const conf = db.registrations.filter((r) => r.status === "confirmed");
-  const up = db.events.filter(isUpcoming).sort((a, b) => a.date.localeCompare(b.date));
+  const up = db.events.filter(e => e.published && isUpcoming(e)).sort((a, b) => a.date.localeCompare(b.date));
   return (
     <>
       <h1>Overview</h1>
       <div className="stats">
         <div><b>{up.length}</b>Upcoming events</div>
         <div><b>{conf.length}</b>Confirmed registrations</div>
-        <div><b>{inr(conf.reduce((s, r) => s + (r.amount || 0), 0))}</b>Revenue (confirmed)</div>
+        <div><b>{inr(db.registrations.filter(r => r.paymentId || r.offlinePaid).reduce((s, r) => s + (r.amount || 0), 0))}</b>Recorded payments</div>
         <div><b>{db.enquiries.filter((e) => !e.read).length}</b>Unread enquiries</div>
       </div>
       <div className="head"><h2 style={{ fontSize: 26, margin: 0 }}>Upcoming events</h2><Link className="btn" href="/admin/events/new">+ New event</Link></div>

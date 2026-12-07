@@ -1,11 +1,12 @@
+import EventPhotoFields from "@/components/EventPhotoFields";
 import { notFound } from "next/navigation";
 import { readDb } from "@/lib/db";
-import { saveEvent, deleteEvent, removePhoto } from "@/lib/actions";
+import { saveEvent, archiveEvent, removePhoto, movePhoto } from "@/lib/actions";
 export default async function EditEvent({ params }) {
   const { id } = await params;
   const db = await readDb();
   const isNew = id === "new";
-  const e = isNew ? { inclusions: [], gallery: [], published: true, capacity: 20, price: 0 } : db.events.find((x) => x.id === id);
+  const e = isNew ? { inclusions: [], gallery: [], published: false, capacity: 20, price: 0 } : db.events.find((x) => x.id === id);
   if (!e) notFound();
   return (
     <>
@@ -25,20 +26,27 @@ export default async function EditEvent({ params }) {
         <label>Description (first paragraph is the intro; leave a blank line between paragraphs)<textarea name="description" rows={10} defaultValue={e.description} /></label>
         <label>External registration link (optional, replaces the built-in form)<input name="registrationLink" type="url" defaultValue={e.registrationLink} placeholder="https://" /></label>
         <label>Recap (shown after the event)<textarea name="recap" rows={3} defaultValue={e.recap} /></label>
-        <div className="two">
-          <label>Cover image<input type="file" name="cover" accept="image/*" /></label>
-          <label>Add gallery photos<input type="file" name="photos" accept="image/*" multiple /></label>
-        </div>
+        <EventPhotoFields />
         {e.image && <div className="thumbs"><img src={e.image} alt="Cover" /></div>}
-        {e.id === "swim-program" ? <p>Completed programme: displayed on Programs, not as a bookable event. Upload only approved public gallery photos.</p> : <label className="check"><input type="checkbox" name="published" defaultChecked={e.published} /> Published (visible on the website)</label>}
+        {e.id === "swim-program" ? <p>Completed programme: displayed on Programs, not as a bookable event. Upload only approved public gallery photos.</p> : e.archived ? <p>Restore this event to a draft before publishing.</p> : <label className="check"><input type="checkbox" name="published" defaultChecked={e.published} /> Published (visible on the website)</label>}
         <div className="row"><button className="btn">Save event</button></div>
       </form>
       {!isNew && e.gallery?.length > 0 && (
-        <div className="panel" style={{ maxWidth: 820, marginTop: 20 }}><h3 style={{ marginBottom: 12 }}>Gallery</h3><div className="thumbs">
-          {e.gallery.map((g) => <form key={g} action={removePhoto} style={{ display: "grid", gap: 4 }}><img src={g} alt="" /><input type="hidden" name="id" value={e.id} /><input type="hidden" name="url" value={g} /><button className="linkbtn">Remove</button></form>)}
+        <div className="panel" style={{ maxWidth: 820, marginTop: 20 }}><h3 style={{ marginBottom: 12 }}>Gallery</h3><p>The first photo is the cover on the past event page.</p><div className="thumbs">
+          {e.gallery.map((url, i) => <div key={url}>
+            <img src={url} alt={`Gallery photo ${i + 1}`} />
+            {["earlier", "later", "remove"].filter(action => !(action === "earlier" && i === 0) && !(action === "later" && i === e.gallery.length - 1)).map(action =>
+              <form key={action} action={action === "remove" ? removePhoto : movePhoto}>
+                <input type="hidden" name="id" value={e.id} />
+                <input type="hidden" name="url" value={url} />
+                <input type="hidden" name="direction" value={action} />
+                <button className="linkbtn">{action === "remove" ? "Remove" : "Move " + action}</button>
+              </form>
+            )}
+          </div>)}
         </div></div>
       )}
-      {!isNew && <form action={deleteEvent} style={{ marginTop: 20 }}><input type="hidden" name="id" value={e.id} /><button className="linkbtn">Delete this event permanently</button></form>}
+      {!isNew && e.id !== "swim-program" && <form action={archiveEvent} style={{ marginTop: 20 }}><input type="hidden" name="id" value={e.id} /><input type="hidden" name="archive" value={e.archived ? "no" : "yes"} /><button className="linkbtn">{e.archived ? "Restore to draft" : "Archive event"}</button></form>}
     </>
   );
 }
