@@ -3,7 +3,6 @@ import Photo from "@/components/Photo";
 import { readDb } from "@/lib/db";
 import { inr, fmtTime, programId } from "@/lib/format";
 export const metadata = { title: "Programmes", description: "FemRise training programmes: a one-month beginner swimming programme and taekwondo for schools." };
-export const dynamic = "force-dynamic";
 export default async function Programs() {
  const { programs = [], events } = await readDb();
  const swim = events.find(e=>e.id==="swim-program");

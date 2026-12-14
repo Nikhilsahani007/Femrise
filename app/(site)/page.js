@@ -1,10 +1,10 @@
 import { publicContact } from "@/lib/contact";
 import Link from "next/link";
 import Photo from "@/components/Photo";
-import { readDb, isUpcoming } from "@/lib/db";
+import RailNav from "@/components/RailNav";
+import { readDb, isUpcoming, isOpen } from "@/lib/db";
 import { fmtDate, fmtTime, inr, programId } from "@/lib/format";
 
-export const dynamic = "force-dynamic";
 
 const steps = [["Pick a session", "Browse upcoming events and choose a sport that feels like you."], ["Register and pay", "Two minutes online. Seats are limited to keep groups small."], ["Join the group", "Follow the event instructions and look out for details from the team."], ["Show up and play", "Bring your energy. We’ll help you feel at home."]];
 const trust = [["Beginner first", "Beginner-friendly sessions and guidance"], ["Women only", "Women-only spaces, female coaches wherever possible"], ["Know before you go", "Inclusions are listed with every experience"], ["Small groups", "Capped entries so nobody gets lost"]];
@@ -28,7 +28,7 @@ export default async function Home() {
   const { site, sports } = db;
   const { whatsapp } = publicContact(site);
   const events = db.events.filter((e) => e.published).sort((a, b) => a.date.localeCompare(b.date));
-  const next = events.find(isUpcoming);
+  const next = events.find(isOpen);
   const past = events.filter((e) => !isUpcoming(e)).reverse();
   const sp = (slug) => sports.find((s) => s.slug === slug);
   const active = sports.filter((s) => s.active);
@@ -62,15 +62,21 @@ export default async function Home() {
               <div><small>Price</small><b>{inr(next.price)}</b></div>
             </div>
             <p style={{ margin: 0, fontSize: 15, color: "var(--mute)" }}>{next.venue}</p>
-            <div className="row" style={{ marginTop: 6 }}><Link className="btn" href={`/events/${next.slug}#register`}>Register</Link><Link className="link" href={`/events/${next.slug}`}>Event details</Link></div>
+            <div className="row" style={{ marginTop: 6 }}><Link className="btn" href={`/events/${next.slug}#register`} data-track="register_click" data-track-label={next.title}>Register</Link><Link className="link" href={`/events/${next.slug}`}>Event details</Link></div>
           </div>
         </article>
+      </div></section>}
+      {!next && <section className="band paper"><div className="wrap next-empty reveal">
+        <span className="label">Next up</span>
+        <h2 style={{ marginTop: 12 }}>New sessions are <em>on the way.</em></h2>
+        <p className="lede">We announce every event in the FemRise community first. Join to hear about the next one before it opens.</p>
+        <div className="row" style={{ justifyContent: "center" }}><Link className="btn" href="/community#join">Join the community</Link>{whatsapp && <a className="link" href={`https://wa.me/${whatsapp}?text=${encodeURIComponent("Hi FemRise! When is the next event?")}`} target="_blank" rel="noopener">Ask on WhatsApp</a>}</div>
       </div></section>}
 
       <section className="band manifesto"><div className="wrap reveal"><span className="label">Our reason to play</span><p className="big">Sport is for every woman. <em>So is belonging.</em></p><p className="lede" style={{margin:"0 auto 28px"}}>{site.intro}</p><Link href="/about" className="link">Discover our story</Link></div></section>
       <section className="band"><div className="wrap">
-        <div className="head"><div><span className="label">Explore</span><h2 style={{ marginTop: 12, marginBottom: 0 }}>Pick your <em>sport.</em></h2></div><Link className="link" href="/sports">All sports</Link></div>
-        <div className="rail">
+        <div className="head"><div><span className="label">Explore</span><h2 style={{ marginTop: 12, marginBottom: 0 }}>Pick your <em>sport.</em></h2></div><div className="row" style={{ alignItems: "center", gap: 20 }}><RailNav target="sports-rail" /><Link className="link" href="/sports">All sports</Link></div></div>
+        <div className="rail" id="sports-rail">
           {active.map((s, i) => <Link key={s.slug} href={`/sports/${s.slug}`} className="sport reveal"><Photo src={s.image || past.find(e => e.sport === s.slug && e.gallery?.length)?.gallery[0]} sport={s.slug} pose={s.pose} alt={s.name} dark={i % 2 === 1} /><small>{String(i + 1).padStart(2, "0")}</small><span>{s.name}</span></Link>)}
         </div>
       </div></section>
@@ -88,6 +94,13 @@ export default async function Home() {
           <Story e={past[0]} sport={sp(past[0].sport)} lead />
           {past.length > 1 && <div className="side">{past.slice(1, 3).map((e) => <Story key={e.id} e={e} sport={sp(e.sport)} />)}</div>}
         </div>
+      </div></section>}
+
+      {(site.testimonials?.length > 0 || Number(site.memberCount) > 0) && <section className="band"><div className="wrap">
+        <span className="label">In their words</span>
+        <h2 style={{ marginTop: 12 }}>From the <em>club.</em></h2>
+        {Number(site.memberCount) > 0 && <p className="club-count"><b>{Number(site.memberCount).toLocaleString("en-IN")}+</b> women have played with FemRise.</p>}
+        {site.testimonials?.length > 0 && <div className="voices">{site.testimonials.map((t) => <figure key={t.name + t.quote.slice(0, 10)} className="reveal"><blockquote>“{t.quote}”</blockquote><figcaption>{t.photo && <img src={t.photo} alt="" loading="lazy" />}<span><b>{t.name}</b>{t.detail}</span></figcaption></figure>)}</div>}
       </div></section>}
 
       <section className="band tight"><div className="wrap trust">{trust.map(([t, d]) => <div key={t}><b>{t}</b><span>{d}</span></div>)}</div></section>

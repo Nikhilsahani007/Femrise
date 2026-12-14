@@ -2,7 +2,6 @@ import Link from "next/link";
 import Photo from "@/components/Photo";
 import { readDb } from "@/lib/db";
 export const metadata = { title: "About", description: "Why FemRise started, our mission and the people behind Hyderabad's women's sports club." };
-export const dynamic = "force-dynamic";
 export default async function About() {
   const { site, events } = await readDb();
   const founders = (site.founders || []).filter(f=>f.name && !/founder name|to be supplied/i.test(f.name+" "+f.bio));

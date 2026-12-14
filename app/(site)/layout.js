@@ -1,15 +1,16 @@
 import { publicContact } from "@/lib/contact";
-export const dynamic = "force-dynamic";
+// Cached for 5 minutes and refreshed whenever the admin saves; event status follows the clock.
+export const revalidate = 300;
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import Reveal from "@/components/Reveal";
 import { Suspense } from "react";
-import { readDb, isUpcoming } from "@/lib/db";
+import { readDb, isOpen } from "@/lib/db";
 import { fmtDate } from "@/lib/format";
 export default async function SiteLayout({ children }) {
   const { site, events } = await readDb();
   const { email, whatsapp } = publicContact(site);
-  const next = events.filter((e) => e.published && isUpcoming(e)).sort((a, b) => a.date.localeCompare(b.date))[0];
+  const next = events.filter((e) => e.published && isOpen(e)).sort((a, b) => a.date.localeCompare(b.date))[0];
   const notice = next && { href: `/events/${next.slug}`, text: `Next up: ${next.title} · ${fmtDate(next.date, { weekday: "short", day: "numeric", month: "short" })} · Registrations open` };
   const ld = { "@context": "https://schema.org", "@type": "SportsOrganization", name: "FemRise Club", slogan: "Driven by Sport. United by Women.", email: email || undefined, telephone: whatsapp ? "+" + whatsapp : undefined, address: { "@type": "PostalAddress", addressLocality: "Hyderabad", addressRegion: "Telangana", addressCountry: "IN" }, sameAs: [`https://www.instagram.com/${site.instagram}`] };
   return (

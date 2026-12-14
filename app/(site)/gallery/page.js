@@ -2,7 +2,6 @@ import Link from "next/link";
 import { readDb } from "@/lib/db";
 import GalleryViewer from "@/components/GalleryViewer";
 export const metadata={title:"Gallery",description:"Real moments from FemRise events and programmes in Hyderabad."};
-export const dynamic="force-dynamic";
 export default async function Gallery({searchParams}){
  const {e:filter=""}=await searchParams;
  const db=await readDb();

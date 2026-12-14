@@ -3,7 +3,8 @@ import { notFound } from "next/navigation";
 import Photo from "@/components/Photo";
 import EventCard from "@/components/EventCard";
 import { readDb, isUpcoming } from "@/lib/db";
-export const dynamic = "force-dynamic";
+// Pages are built on first visit and then cached (see revalidate in the site layout).
+export async function generateStaticParams() { return []; }
 export async function generateMetadata({ params }) {
   const { slug } = await params;
   const s = (await readDb()).sports.find((x) => x.slug === slug);

@@ -2,7 +2,6 @@ import { publicContact } from "@/lib/contact";
 import EnquiryForm from "@/components/EnquiryForm";
 import { readDb } from "@/lib/db";
 export const metadata = { title: "Contact", description: "Contact FemRise Club in Hyderabad by WhatsApp, Instagram, email or the enquiry form." };
-export const dynamic = "force-dynamic";
 export default async function Contact() {
   const { site } = await readDb();
   const { email, whatsapp } = publicContact(site);

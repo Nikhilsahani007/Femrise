@@ -1,8 +1,10 @@
 "use client";
-import { useActionState } from "react";
+import { useActionState, useEffect } from "react";
+import { track } from "@/lib/track";
 import { submitEnquiry } from "@/lib/actions";
 export default function EnquiryForm({ types = ["General", "Event question", "Collaboration", "Sponsorship", "Academy partnership"], defaultType = "General", showHandle }) {
   const [state, action, pending] = useActionState(submitEnquiry, null);
+  useEffect(() => { if (state?.ok) track("enquiry_submitted", { type: defaultType }); }, [state]);
   if (state?.ok) return <div className="msg ok">Thank you. We've got your message and a real person from the team will reply within two working days.</div>;
   return (
     <form action={action} className="f">

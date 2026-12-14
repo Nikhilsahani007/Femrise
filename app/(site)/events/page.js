@@ -2,7 +2,6 @@ import Link from "next/link";
 import EventCard from "@/components/EventCard";
 import { readDb, isUpcoming } from "@/lib/db";
 export const metadata = { title: "Events", description: "Upcoming and past women's sports events in Hyderabad. Dates, venues, prices, recaps and photos." };
-export const dynamic = "force-dynamic";
 export default async function Events({ searchParams }) {
   const { show = "upcoming", sport = "" } = await searchParams;
   const past = show === "past";

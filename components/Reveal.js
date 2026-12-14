@@ -16,12 +16,12 @@ export default function Reveal(){
     const targets=copy ? Array.from(copy.children) : [];
     const media=hero.querySelector("[data-motion-hero] > .photo");
     const tl=gsap.timeline({defaults:{ease:"power3.out"}});
-    if(targets.length)tl.from(targets,{y:22,opacity:0,duration:.8,stagger:.085,clearProps:"opacity,transform"},0);
-    if(media)tl.from(media,{clipPath:"inset(0 0 0 12%)",opacity:.65,duration:1.15,clearProps:"clipPath,opacity"},0);
+    if(targets.length)tl.from(targets,{y:22,duration:.8,stagger:.085,clearProps:"opacity,transform"},0);
+    if(media)tl.from(media,{clipPath:"inset(0 0 0 12%)",duration:1.15,clearProps:"clipPath"},0);
    }
    main.querySelectorAll(".reveal, .head, .home-program, .home-gallery > a, .editorial-intro").forEach(el=>{
     if(el.closest(".campaign-hero") || el.getBoundingClientRect().top<window.innerHeight+25)return;
-    gsap.from(el,{y:24,opacity:0,duration:.7,ease:"power2.out",clearProps:"opacity,transform",scrollTrigger:{trigger:el,start:"top 94%",once:true}});
+    gsap.from(el,{y:24,duration:.7,ease:"power2.out",clearProps:"transform",scrollTrigger:{trigger:el,start:"top 94%",once:true}});
    });
   },main);
   mm.add("(min-width: 961px) and (prefers-reduced-motion: no-preference)",()=>{

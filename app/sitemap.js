@@ -1,7 +1,8 @@
+import { siteUrl } from "@/lib/site";
 import { readDb } from "@/lib/db";
 export const dynamic = "force-dynamic";
 export default async function sitemap() {
-  const base = process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000";
+  const base = siteUrl;
   const db = await readDb();
   const pages = ["", "/about", "/sports", "/events", "/programs", "/gallery", "/community", "/collaborate", "/contact", "/policies"];
   return [

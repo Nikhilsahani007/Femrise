@@ -2,7 +2,6 @@ import Link from "next/link";
 import Photo from "@/components/Photo";
 import { readDb } from "@/lib/db";
 export const metadata = { title: "Sports & Activities", description: "Swimming, horse riding, badminton, shooting, pickleball, cricket and martial arts for women in Hyderabad." };
-export const dynamic = "force-dynamic";
 export default async function Sports() {
   const { sports, events } = await readDb();
   return (

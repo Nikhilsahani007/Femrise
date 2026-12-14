@@ -1,4 +1,4 @@
-:root{--bg:#FFFDF4;--ink:#000000;--red:#7D1111;--red2:#5E0C0C;--mute:#5b534c;--rule:#e4ded0;--paper:#F6F1E3;--serif:"Bodoni Moda",Didot,Georgia,serif;--sans:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;--wide:Archivo,"Arial Black",system-ui,sans-serif;color-scheme:only light}
+:root{--bg:#FFFDF4;--ink:#000000;--red:#7D1111;--red2:#5E0C0C;--mute:#5b534c;--rule:#e4ded0;--paper:#F6F1E3;--serif:var(--font-bodoni),"Bodoni Moda",Didot,Georgia,serif;--sans:var(--font-inter),Inter,system-ui,-apple-system,"Segoe UI",sans-serif;--wide:var(--font-archivo),Archivo,"Arial Black",system-ui,sans-serif;color-scheme:only light}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 var(--sans);overflow-x:clip;-webkit-font-smoothing:antialiased}
@@ -449,3 +449,35 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var
 }
 /* open phone menu covers everything below it (no page showing through) */
 @media(max-width:1023px){.site-head .nav-l .nav.open{max-height:none;overflow-y:auto;overscroll-behavior:contain;box-shadow:0 0 0 100vmax var(--bg);clip-path:inset(0 -100vmax -100vmax -100vmax)}}
+
+/* ---- review fixes (Dec 2026) ---- */
+/* sports rail: no forced snapping, so vertical page scroll never stalls over it */
+.rail{scroll-snap-type:x proximity;overscroll-behavior-x:contain}
+.rail-nav{display:flex;gap:8px}
+.rail-nav button{width:40px;height:40px;border:1px solid var(--rule);border-radius:50%;background:transparent;color:inherit;cursor:pointer;font-size:18px;line-height:1}
+.rail-nav button:hover{border-color:var(--red);color:var(--red)}
+@media(hover:none){.rail-nav{display:none}}
+/* empty "next up" state */
+.next-empty{text-align:center;max-width:44rem}
+.next-empty .lede{margin:0 auto 24px}
+/* testimonials */
+.voices{display:grid;gap:clamp(16px,2vw,28px);grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.voices figure{margin:0;padding:28px;background:#fff;border:1px solid var(--rule);display:grid;gap:18px;align-content:space-between}
+.voices blockquote{margin:0;font-family:var(--serif);font-size:clamp(19px,1.6vw,23px);line-height:1.35}
+.voices figcaption{display:flex;align-items:center;gap:12px;font-size:14px;color:var(--mute)}
+.voices figcaption img{width:44px;height:44px;border-radius:50%;object-fit:cover}
+.voices figcaption b{display:block;color:var(--ink)}
+.club-count{font-family:var(--serif);font-size:clamp(22px,2.4vw,32px);margin:0 0 28px}
+.club-count b{color:var(--red)}
+.form-note{font-size:13px;color:var(--mute);margin:0}
+.reg-done .ref{font-size:13px;color:var(--mute);margin-top:12px}
+@media(max-width:640px){
+  /* hero: buttons on the first screen, nothing hidden behind the WhatsApp button */
+  .campaign-hero{min-height:0}
+  .campaign-copy{padding:56px 20px 32px}
+  .campaign-copy h1{font-size:clamp(44px,12vw,56px)}
+  .campaign-copy .lede{margin:.75rem 0 1.25rem;padding-right:64px}
+  .wa{width:50px;height:50px}
+  /* text links: at least 24px tall to tap */
+  .link{display:inline-flex;align-items:center;min-height:28px;padding-block:6px}
+}

@@ -1,10 +1,12 @@
 "use client";
-import { useActionState } from "react";
+import { useActionState, useEffect } from "react";
+import { track } from "@/lib/track";
 import { submitMembership } from "@/lib/actions";
 import Link from "next/link";
 
 export default function MembershipForm() {
   const [state, action, pending] = useActionState(submitMembership, null);
+  useEffect(() => { if (state?.ok) track("membership_submitted", {}); }, [state]);
   if (state?.ok) return <div className="msg ok" role="status">Thank you for joining the club! Your details have been received by the FemRise team.{state.emailAccepted && " A confirmation email is on its way."}</div>;
   return <form action={action} className="f">
     <p>Free community sign-up. No payment required.</p>
