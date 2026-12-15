@@ -536,3 +536,27 @@ main [id] { scroll-margin-top: 92px }
 @media (hover:hover) {
   main a:hover .photo.artwork > img, main .ev:hover .photo.artwork > img { transform: none }
 }
+
+/* Community application */
+#guidelines, .community-join #join { scroll-margin-top: 110px }
+.community-join .grid2 { align-items: start }
+.community-join .grid2 > *, .membership > *, .membership .two label { min-width: 0 }
+.membership fieldset { border: 0; padding: 0; margin: 0 }
+.membership legend { padding: 0; font-size: 14px; font-weight: 500 }
+.membership .choices { display: flex; gap: 28px }
+.membership .sport-options { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(126px, 100%), 1fr)); gap: 0 12px }
+.membership fieldset .check { min-height: 44px; align-items: center; cursor: pointer }
+.membership .check input { accent-color: var(--red) }
+.membership fieldset .check input { margin: 0 }
+.membership a { color: var(--red); text-decoration: underline }
+.membership button:disabled { opacity: .55; cursor: default }
+.membership [role="alert"] { color: var(--red) }
+.community-join .num { margin: 24px 0 }
+@media (max-width: 1000px) {
+  .community-join .grid2 { grid-template-columns: minmax(0, 1fr) }
+}
+
+.membership .msg, .community-join [role="status"] { scroll-margin-block: 120px }
+@media (max-width: 640px) {
+  body:has(.membership:focus-within) .wa { visibility: hidden }
+}
