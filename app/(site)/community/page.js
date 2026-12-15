@@ -1,10 +1,22 @@
 import Link from "next/link";
 import MembershipForm from "@/components/MembershipForm";
+import { readDb } from "@/lib/db";
 export const metadata = { title: "Join FemRise", description: "Why join FemRise, how membership works, community guidelines and FAQ." };
 const benefits = [["First access", "Members hear about events before they go public and get priority seats."], ["Member pricing", "Discounts on sessions and programmes once membership launches."], ["Your WhatsApp crew", "Event groups plus a members' channel for meetups, carpools and match-ups."], ["Try everything", "A different sport every month, so you can find the one you love."]];
-const guidelines = ["Women only, always. FemRise is a safe space for women.", "Kindness first. No judgement, body-shaming or disrespect.", "Everyone was a beginner. Encourage, don't critique.", "Ask before you post. Get consent before sharing photos or videos of others.", "Respect coaches, venues and staff, and follow safety instructions.", "Be on time. Sessions start with warm-up for a reason.", "Registrations are confirmed once paid. See our event policy for cancellations."];
-const faqs = [["Do I need any experience?", "No. Every session is designed for beginners, with coaches teaching the basics first."], ["Can I come alone?", "Yes, most members do. Small groups and warm-ups make it easy to meet people."], ["What do I need to bring?", "Comfortable sportswear and water. Equipment is included unless the event says otherwise."], ["How do I pay?", "Online when you register, by UPI, card or net banking."], ["What if I can't make it?", "Tell us at least 48 hours before and we'll try to move you to another session. See the event policy."], ["Is there an age limit?", "Most sessions are for women 16 and over. Some programmes have their own age range."]];
-export default function Community() {
+const guidelines = [
+  ["Commit with purpose", "FemRise is for women who are serious about staying active, showing up consistently and growing through sports, not just looking for another weekend plan."],
+  ["Be respectful", "Treat every member with kindness, respect and inclusivity."],
+  ["Show up", "If you RSVP for a meetup, make every effort to attend, or let the organisers know in advance."],
+  ["Attendance policy", "Members who miss 3 consecutive meetups without informing the organisers or giving a valid reason may be removed from the community, to make space for members who can commit."],
+  ["Stay relevant", "Keep conversations about FemRise, sports and community updates."],
+  ["No spam", "No promotions, advertisements or unrelated forwards without admin approval."],
+  ["Respect privacy", "Don't share members' photos or personal information without their consent."],
+  ["Safe space", "Bullying, harassment or discrimination will not be tolerated."],
+];
+const faqs = [["Do I need any experience?", "No. Every session is designed for beginners, with coaches teaching the basics first."], ["Can I come alone?", "Yes, most members do. Small groups and warm-ups make it easy to meet people."], ["What do I need to bring?", "Comfortable sportswear and water. Equipment is included unless the event says otherwise."], ["How do I pay?", "Online when you register, by UPI, card or net banking."], ["What if I can't make it?", "Tell us at least 48 hours before and we'll try to move you to another session. See the event policy."], ["Is there an age limit?", "Most sessions are for women 16 and over. Some programmes have their own age range."], ["What if I keep missing meetups?", "Life happens, just tell the organisers. Members who miss 3 meetups in a row without letting us know may be removed to make space for others."]];
+export default async function Community() {
+  const { sports } = await readDb();
+  const sportNames = sports.filter((x) => x.active).map((x) => x.name);
   return (
     <>
       <section className="band"><div className="wrap grid2" style={{ alignItems: "end" }}>
@@ -22,8 +34,8 @@ export default function Community() {
         </div>
       </div></section>
       <section className="band" id="guidelines"><div className="wrap grid2">
-        <div><h2>Community guidelines</h2><p className="lede">A few promises that keep FemRise safe, warm and fun.</p></div>
-        <div className="num">{guidelines.map((g) => <div key={g}><p style={{ margin: 0 }}>{g}</p></div>)}</div>
+        <div><h2>Community guidelines</h2><p className="lede">A girls-only sports community in Hyderabad where women play, connect and build genuine friendships through sport. Whether you're a beginner or a pro, this is your space.</p><p className="lede" style={{ marginTop: 18 }}><em>Our goal isn't just to organise games. It's to build a community of women who consistently show up for themselves, support one another and grow through sports.</em></p></div>
+        <div className="num">{guidelines.map(([t, d]) => <div key={t}><p style={{ margin: 0 }}><b>{t}.</b> {d}</p></div>)}</div>
       </div></section>
       <section className="band paper" id="faq"><div className="wrap grid2">
         <h2>Questions</h2>
@@ -31,7 +43,7 @@ export default function Community() {
       </div></section>
       <section className="band paper community-join" id="join"><div className="wrap grid2">
         <div><span className="label">Your first step</span><h2>Join the <em className="accent">Club.</em></h2><p className="lede">New to sport or coming on your own? You’re welcome here. Share your details to join the FemRise community and hear about upcoming experiences.</p><p>Prefer to see an event first? <Link href="/events">Browse upcoming events</Link>.</p></div>
-        <div className="panel"><MembershipForm /></div>
+        <div className="panel"><MembershipForm sports={sportNames} /></div>
       </div></section>
     </>
   );
