@@ -42,7 +42,7 @@ export default async function Community() {
         <div>{faqs.map(([q, a]) => <details key={q} style={{ borderBottom: "1px solid var(--rule)", padding: "16px 0" }}><summary style={{ cursor: "pointer", fontFamily: "var(--serif)", fontSize: 22 }}>{q}</summary><p style={{ marginTop: 10 }}>{a}</p></details>)}</div>
       </div></section>
       <section className="band paper community-join" id="join"><div className="wrap grid2">
-        <div><span className="label">Your first step</span><h2>Join the <em className="accent">Club.</em></h2><p className="lede">New to sport or coming on your own? You’re welcome here. Share your details to join the FemRise community and hear about upcoming experiences.</p><p>Prefer to see an event first? <Link href="/events">Browse upcoming events</Link>.</p></div>
+        <div><span className="label">Your first step</span><h2>Welcome to <em className="accent">FemRise.</em></h2><p className="lede">A girls-only sports community in Hyderabad where women come together to play, connect and build genuine friendships through sports.</p><p>Whether you're a beginner or a pro, this is your space to stay active, try new sports and be part of a supportive, inclusive community. Let's show up, encourage one another and create unforgettable weekends together.</p><p><Link href="#guidelines">Go through the guidelines</Link> before you join.</p></div>
         <div className="panel"><MembershipForm sports={sportNames} /></div>
       </div></section>
     </>
