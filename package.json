@@ -6,7 +6,8 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "reset-data": "node scripts/reset-data.mjs"
+    "reset-data": "node scripts/reset-data.mjs",
+    "test:smoke": "node scripts/smoke-test.mjs"
   },
   "dependencies": {
     "@vercel/analytics": "^2.0.1",
@@ -14,6 +15,7 @@
     "gsap": "3.13.0",
     "next": "15.5",
     "react": "19.1",
-    "react-dom": "19.1"
+    "react-dom": "19.1",
+    "sharp": "^0.34.5"
   }
 }

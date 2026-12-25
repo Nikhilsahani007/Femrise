@@ -9,3 +9,4 @@ public/uploads/*
 data/backup-*.json
 
 .vercel
+data/backups/

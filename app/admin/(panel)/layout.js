@@ -14,6 +14,7 @@ export default async function Panel({ children }) {
         <Link href="/admin/enquiries">Enquiries</Link>
         <Link href="/admin/sports">Sports</Link>
         <Link href="/admin/content">Website content</Link>
+        <Link href="/admin/backups">Backups</Link>
         <a href="/" target="_blank">View site ↗</a>
         <form action={logout}><button>Sign out</button></form>
       </aside>
